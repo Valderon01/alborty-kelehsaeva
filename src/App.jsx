@@ -268,23 +268,23 @@ export default function App() {
   const [lang, setLang] = useState('ru'); // 'ru' | 'os'
   const t = TRANSLATIONS[lang];
 
-const [activeTab, setActiveTab] = useState(() => {
-  const hash = window.location.hash.replace('#', '');
-  const validTabs = ['home', 'galina', 'khadzhi', 'dynasty', 'together', 'about'];
-  return validTabs.includes(hash) ? hash : 'home';
-});
-
-useEffect(() => {
-  const onHashChange = () => {
+  const [activeTab, setActiveTab] = useState(() => {
     const hash = window.location.hash.replace('#', '');
     const validTabs = ['home', 'galina', 'khadzhi', 'dynasty', 'together', 'about'];
-    if (validTabs.includes(hash)) {
-      setActiveTab(hash);
+    if (validTabs.includes(hash)) return hash;
+    const saved = localStorage.getItem('heritage_active_tab');
+    return validTabs.includes(saved) ? saved : 'home';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('heritage_active_tab', activeTab);
+    if (activeTab !== 'home') {
+      window.history.replaceState(null, '', `#${activeTab}`);
+    } else {
+      window.history.replaceState(null, '', window.location.pathname);
     }
-  };
-  window.addEventListener('hashchange', onHashChange);
-  return () => window.removeEventListener('hashchange', onHashChange);
-}, []);
+  }, [activeTab]);
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedPainting, setSelectedPainting] = useState(null);
   const [poemLang, setPoemLang] = useState('ru');
