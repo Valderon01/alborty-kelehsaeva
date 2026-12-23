@@ -268,7 +268,23 @@ export default function App() {
   const [lang, setLang] = useState('ru'); // 'ru' | 'os'
   const t = TRANSLATIONS[lang];
 
-  const [activeTab, setActiveTab] = useState('home');
+const [activeTab, setActiveTab] = useState(() => {
+  const hash = window.location.hash.replace('#', '');
+  const validTabs = ['home', 'galina', 'khadzhi', 'dynasty', 'together', 'about'];
+  return validTabs.includes(hash) ? hash : 'home';
+});
+
+useEffect(() => {
+  const onHashChange = () => {
+    const hash = window.location.hash.replace('#', '');
+    const validTabs = ['home', 'galina', 'khadzhi', 'dynasty', 'together', 'about'];
+    if (validTabs.includes(hash)) {
+      setActiveTab(hash);
+    }
+  };
+  window.addEventListener('hashchange', onHashChange);
+  return () => window.removeEventListener('hashchange', onHashChange);
+}, []);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedPainting, setSelectedPainting] = useState(null);
   const [poemLang, setPoemLang] = useState('ru');
@@ -374,12 +390,12 @@ const navItems = [
 ];
 
 
-    const handleNavClick = (id) => {
-    if (id === 'galina') setArtistFilter('Галина Келехсаева');
-    setActiveTab(id);
-    setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+const handleNavClick = (tabId) => {
+  setActiveTab(tabId);
+  window.location.hash = tabId;
+  setMobileMenuOpen(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
 
   const filteredPaintings = artFilter === 'Все' 
