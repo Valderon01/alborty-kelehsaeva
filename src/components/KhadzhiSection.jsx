@@ -1,0 +1,272 @@
+import React, { useState } from 'react';
+import { KHADZHI_ARCHIVE } from '../data/khadzhiArchive';
+import BookReaderModal from './BookReaderModal';
+
+export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, onOpenAddModal, Icons }) {
+  const [subTab, setSubTab] = useState('bio');
+  const [readingBook, setReadingBook] = useState(null);
+
+  const subTabs = [
+    { id: 'bio', label: lang === 'ru' ? 'Биография и воспоминания' : 'Биографи ӕмӕ мысинӕгтӕ' },
+    { id: 'poems', label: lang === 'ru' ? 'Стихи и поэмы' : 'Ӕмдзӕвгӕтӕ ӕмӕ поэмӕтӕ' },
+    { id: 'books', label: lang === 'ru' ? 'Книги и научные труды' : 'Чиныгтӕ ӕмӕ зонад' },
+    { id: 'links', label: lang === 'ru' ? 'Публикации и архив' : 'Мыхуыр ӕмӕ архив' }
+  ];
+
+  return (
+    <div className="space-y-8">
+      <div className="museum-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#2B547E]">
+          <span className="px-3 py-1 bg-[#EBF0F5] rounded-full flex items-center gap-1.5">
+            <Icons.Calendar className="w-3.5 h-3.5" /> {t.khadzhiDates}
+          </span>
+          <span className="px-3 py-1 bg-[#FAF8F5] border border-[#E6DFD5] rounded-full text-[#5C544D]">
+            {t.khadzhiDegree}
+          </span>
+          <span className="px-3 py-1 bg-[#FAF8F5] border border-[#E6DFD5] rounded-full text-[#5C544D]">
+            {lang === 'ru' ? 'Автор Воинской присяги РЮО' : 'РХИ-йы Ӕфсӕддон арды автор'}
+          </span>
+        </div>
+
+               {/* Вертикальный портрет в золотой оправе + Заголовок */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+          <div
+            style={{
+              width: '115px',
+              height: '150px',
+              padding: '3px',
+              borderRadius: '14px',
+              background: 'linear-gradient(135deg, #D4A359 0%, #8C3B2B 100%)',
+              boxShadow: '0 8px 20px rgba(44, 40, 37, 0.14)'
+            }}
+            className="shrink-0"
+          >
+            <img
+              src="/images/portraits/khadzhi.jpg"
+              alt={t.khadzhiName}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'center top',
+                borderRadius: '11px',
+                border: '2px solid #FAF8F5'
+              }}
+            />
+          </div>
+          <div>
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1C1A] leading-tight">
+              {lang === 'ru' ? 'Алборты Хаджи-Умар (Хаджи-Мурат) Нестерович' : 'Ӕлборты Несторы фырт Хаджи-Умар'}
+            </h1>
+            <p className="text-sm text-[#7A7167] mt-1.5">
+              {lang === 'ru' ? 'осет. Ӕлборты Хадзы-Умар' : 'Профессор, поэт, литературӕиртасӕг'}
+            </p>
+          </div>
+        </div>
+
+
+        <div className="flex flex-wrap gap-2 pt-2 border-t border-[#E6DFD5]">
+          {subTabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setSubTab(tab.id)}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition ${
+                subTab === tab.id
+                  ? 'bg-[#2B547E] text-white shadow-sm'
+                  : 'bg-[#FAF8F5] border border-[#E6DFD5] text-[#5C544D] hover:bg-[#EBF0F5]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {subTab === 'bio' && (
+        <div className="space-y-8">
+          <div className="museum-card rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base text-[#4A433D] leading-relaxed">
+            <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">
+              {lang === 'ru' ? 'Жизненный и творческий путь' : 'Царды ӕмӕ сфӕлдыстады фӕндаг'}
+            </h2>
+            <p>{t.khadzhiBio1}</p>
+            <p>{t.khadzhiBio2}</p>
+            <p>{t.khadzhiBio3}</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {KHADZHI_ARCHIVE.quotes.map((q, idx) => (
+              <div key={idx} className="museum-card rounded-2xl p-6 space-y-3 border-l-4 border-[#2B547E]">
+                <p className="font-serif italic text-base sm:text-lg text-[#1F1C1A] leading-relaxed">
+                  {lang === 'ru' ? q.textRu : q.textOs}
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#2B547E]">
+                  — {q.author}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">
+              {lang === 'ru' ? 'Страницы памяти и воспоминания современников' : 'Мысинӕгтӕ ӕмӕ историон цаутӕ'}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {KHADZHI_ARCHIVE.memories.map((mem, idx) => (
+                <div key={idx} className="museum-card rounded-2xl p-6 space-y-3 flex flex-col justify-between">
+                  <div className="space-y-2">
+                    <h3 className="font-serif text-xl font-bold text-[#1F1C1A]">{mem.title}</h3>
+                    <p className="text-sm text-[#4A433D] leading-relaxed">{mem.text}</p>
+                  </div>
+                  <p className="text-xs text-[#7A7167] pt-3 border-t border-[#F0ECE6]">{mem.source}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {subTab === 'poems' && (
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">{t.poemsTitle}</h2>
+              <button
+                onClick={onOpenAddModal}
+                className="px-3.5 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full"
+              >
+                {t.addBtn}
+              </button>
+            </div>
+            <div className="inline-flex rounded-full bg-white p-1 border border-[#E6DFD5]">
+              <button
+                onClick={() => setPoemLang('ru')}
+                className={`px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition ${
+                  poemLang === 'ru' ? 'bg-[#2B547E] text-white' : 'text-[#5C544D]'
+                }`}
+              >
+                На русском
+              </button>
+              <button
+                onClick={() => setPoemLang('os')}
+                className={`px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition ${
+                  poemLang === 'os' ? 'bg-[#2B547E] text-white' : 'text-[#5C544D]'
+                }`}
+              >
+                Иронау
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {poems.map((poem) => (
+              <div key={poem.id} className="museum-card rounded-2xl p-6 space-y-4">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h3 className="font-serif text-xl font-bold text-[#1F1C1A]">{poem.title}</h3>
+                    <span className="text-xs text-[#7A7167]">{poem.type} {poem.year && `• ${poem.year}`}</span>
+                  </div>
+                  <Icons.Feather className="w-5 h-5 text-[#2B547E]" />
+                </div>
+                <pre className="font-serif text-base sm:text-lg text-[#2C2825] whitespace-pre-wrap leading-relaxed bg-[#FAF8F5] p-4 rounded-xl border border-[#F0ECE6]">
+                  {poemLang === 'ru' ? poem.textRu : poem.textOs}
+                </pre>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {subTab === 'books' && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="museum-card rounded-2xl p-6 space-y-4">
+            <h3 className="font-serif text-xl font-bold text-[#2B547E]">
+              {lang === 'ru' ? 'Поэтические сборники' : 'Поэтикон ӕмбырдгӕндтӕ'}
+            </h3>
+            <ul className="space-y-3 text-sm">
+              {KHADZHI_ARCHIVE.books.poetry.map((b, i) => (
+                <li key={i} className="pb-3 border-b border-[#F0ECE6] flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-xs font-bold text-[#8C3B2B]">{b.year}</span>
+                    <p className="font-semibold text-[#1F1C1A]">{b.titleOs}</p>
+                    <p className="text-[#5C544D]">{b.titleRu}</p>
+                  </div>
+                  {b.pdfUrl && (
+                    <button
+                      onClick={() => setReadingBook(b)}
+                      className="px-3 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full shrink-0 hover:opacity-90 transition"
+                    >
+                      {lang === 'ru' ? 'Читать 📖' : 'Кӕсын 📖'}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="museum-card rounded-2xl p-6 space-y-4">
+            <h3 className="font-serif text-xl font-bold text-[#2B547E]">
+              {lang === 'ru' ? 'Поэмы и известные циклы' : 'Поэмӕтӕ ӕмӕ зындгонд уацмыстӕ'}
+            </h3>
+            <ul className="space-y-3 text-sm">
+              {KHADZHI_ARCHIVE.books.notablePoems.map((p, i) => (
+                <li key={i} className="pb-2 border-b border-[#F0ECE6]">
+                  <span className="text-xs font-medium text-[#7A7167]">{p.type}</span>
+                  <p className="font-semibold text-[#1F1C1A]">{p.titleOs}</p>
+                  <p className="text-[#5C544D]">{p.titleRu}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="museum-card rounded-2xl p-6 space-y-4">
+            <h3 className="font-serif text-xl font-bold text-[#2B547E]">
+              {lang === 'ru' ? 'Литературоведение и наука' : 'Литературӕиртасӕн куыстытӕ'}
+            </h3>
+            <ul className="space-y-3 text-sm">
+              {KHADZHI_ARCHIVE.books.science.map((s, i) => (
+                <li key={i} className="pb-2 border-b border-[#F0ECE6]">
+                  <span className="text-xs font-bold text-[#2B547E]">{s.year}</span>
+                  <p className="font-semibold text-[#1F1C1A]">{s.titleOs}</p>
+                  <p className="text-[#5C544D]">{s.titleRu}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      {subTab === 'links' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {KHADZHI_ARCHIVE.externalLinks.map((link, idx) => (
+            <a
+              key={idx}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="museum-card rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-[#2B547E]"
+            >
+              <div className="space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#2B547E]">
+                  {link.source}
+                </span>
+                <h3 className="font-serif text-xl font-bold text-[#1F1C1A]">
+                  {link.title}
+                </h3>
+              </div>
+              <span className="text-sm font-semibold text-[#8C3B2B]">
+                {lang === 'ru' ? 'Открыть источник в новой вкладке →' : 'Ног рудзынджы бакӕнын →'}
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <BookReaderModal
+        book={readingBook}
+        onClose={() => setReadingBook(null)}
+        lang={lang}
+        Icons={Icons}
+      />
+    </div>
+  );
+}
