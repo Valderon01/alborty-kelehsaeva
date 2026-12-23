@@ -706,7 +706,7 @@ const handleNavClick = (tabId) => {
           />
         )}
 
-                {/* 4. ВКЛАДКА «ВМЕСТЕ» */}
+        {/* 4. ВКЛАДКА «ВМЕСТЕ» */}
         {activeTab === 'together' && (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -749,40 +749,34 @@ const handleNavClick = (tabId) => {
                 ))}
               </div>
             </div>
-            {/* Семейный фотоальбом (карточки с подписями) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {photos.map((photo) => (
-                <div key={photo.id} className="museum-card rounded-2xl overflow-hidden">
-                  <div className="aspect-[16/11] bg-[#EFECE6] overflow-hidden flex items-center justify-center">
-                    {photo.image && !photo.image.includes('unsplash.com') ? (
-                      <img
-                        src={photo.image}
-                        alt={photo.title}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="p-6 text-center space-y-2 text-[#7A7167]">
-                        <Icons.Camera className="w-8 h-8 mx-auto text-[#8C3B2B]" />
-                        <span className="block text-xs font-medium">
-                          {lang === 'ru'
-                            ? 'Нажмите «+ Добавить», чтобы загрузить семейный снимок'
-                            : 'Бинонты къам бавӕрут'}
-                        </span>
+
+            {/* Семейные карточки, добавленные вручную пользователем */}
+            {photos.filter((p) => p.image && !p.image.includes('unsplash.com')).length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {photos
+                  .filter((p) => p.image && !p.image.includes('unsplash.com'))
+                  .map((photo) => (
+                    <div key={photo.id} className="museum-card rounded-2xl overflow-hidden">
+                      <div className="aspect-[16/11] bg-[#EFECE6] overflow-hidden">
+                        <img
+                          src={photo.image}
+                          alt={photo.title}
+                          className="w-full h-full object-cover"
+                        />
                       </div>
-                    )}
-                  </div>
-                  <div className="p-5 sm:p-6 space-y-2">
-                    <div className="flex justify-between items-center">
-                      <h3 className="font-serif text-xl font-bold text-[#1F1C1A]">{photo.title}</h3>
-                      <span className="text-xs px-2.5 py-1 bg-[#FAF8F5] border border-[#E6DFD5] rounded-full text-[#7A7167]">
-                        {photo.year}
-                      </span>
+                      <div className="p-5 sm:p-6 space-y-2">
+                        <div className="flex justify-between items-center">
+                          <h3 className="font-serif text-xl font-bold text-[#1F1C1A]">{photo.title}</h3>
+                          <span className="text-xs px-2.5 py-1 bg-[#FAF8F5] border border-[#E6DFD5] rounded-full text-[#7A7167]">
+                            {photo.year}
+                          </span>
+                        </div>
+                        <p className="text-sm sm:text-base text-[#5C544D]">{photo.caption}</p>
+                      </div>
                     </div>
-                    <p className="text-sm sm:text-base text-[#5C544D]">{photo.caption}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+                  ))}
+              </div>
+            )}
 
             {/* Видеоархив семьи */}
             <div className="museum-card rounded-2xl p-6 space-y-4">
@@ -792,24 +786,37 @@ const handleNavClick = (tabId) => {
               <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">
                 {lang === 'ru' ? 'Семейная видеохроника' : 'Бинонты видеохроникӕ'}
               </h2>
-              <div className="rounded-xl overflow-hidden bg-black max-w-3xl">
+              <div className="rounded-xl overflow-hidden bg-[#1F1C1A] max-w-3xl">
                 <video
                   controls
+                  playsInline
                   preload="metadata"
-                  className="w-full max-h-[480px] mx-auto"
-                  src="/images/family/family-video.mp4"
+                  style={{ width: '100%', maxHeight: '480px', display: 'block' }}
+                  src="/images/family/family-video.mp4.mp4"
                 />
               </div>
             </div>
 
             {/* Большой семейный фотоархив (64 снимка) */}
-            <div className="space-y-4 pt-4">
-              <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">
-                {lang === 'ru' ? 'Большой фотоархив семьи' : 'Бинонты стыр къамты архив'}
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div className="space-y-4 pt-2">
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">
+                  {lang === 'ru' ? 'Большой фотоархив семьи' : 'Бинонты стыр къамты архив'}
+                </h2>
+                <span className="text-xs px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E6DFD5] text-[#7A7167]">
+                  64 {lang === 'ru' ? 'снимка' : 'къамы'}
+                </span>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                  gap: '16px'
+                }}
+              >
                 {Array.from({ length: 64 }, (_, i) => i + 1).map((num) => {
-                  const imgSrc = `/images/family/photo (${num}).jpg`;
+                  const imgSrc = `/images/family/photo(${num}).jpg`;
                   return (
                     <div
                       key={num}
@@ -822,13 +829,21 @@ const handleNavClick = (tabId) => {
                           description: ''
                         })
                       }
-                      className="museum-card group cursor-pointer rounded-xl overflow-hidden aspect-[4/3] bg-[#EFECE6]"
+                      style={{
+                        aspectRatio: '4 / 3',
+                        borderRadius: '14px',
+                        overflow: 'hidden',
+                        backgroundColor: '#EFECE6',
+                        cursor: 'pointer'
+                      }}
+                      className="museum-card group"
                     >
                       <img
                         src={imgSrc}
                         alt={`Семейный архив ${num}`}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        className="group-hover:scale-105 transition duration-500"
                       />
                     </div>
                   );
