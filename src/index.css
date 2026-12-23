@@ -302,3 +302,4 @@ input:focus, textarea:focus, select:focus {
 .h-\[90vh\] { height: 90vh; }
 iframe { border: none; min-height: 70vh; }
 .whitespace-nowrap { white-space: nowrap; }
+a { text-decoration: none; color: inherit; }
