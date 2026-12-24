@@ -15,7 +15,7 @@ export default function GallerySection({
 }) {
   const artists = [
     { key: 'Все', label: lang === 'ru' ? 'Все художники' : 'Иууылдӕр' },
-    { key: 'Ганина Келехсаева', label: lang === 'ru' ? 'Ганина Келехсаева' : 'Челæхсатæ Ганинӕ' },
+    { key: 'Галина Келехсаева', label: lang === 'ru' ? 'Галина Келехсаева' : 'Челæхсатæ Ганинӕ' },
     { key: 'Алборты Ахсар (Æхсæртæг)', label: lang === 'ru' ? 'Алборты Ахсар (Æхсæртæг)' : 'Ӕлборты Ӕхсӕртӕг' },
     { key: 'Алборты Ацырухс', label: lang === 'ru' ? 'Алборты Ацырухс' : 'Ӕлборты Ацырухс' }
   ];
@@ -29,7 +29,7 @@ export default function GallerySection({
 
   const filteredPaintings = paintings.filter((p) => {
     const matchCategory = artFilter === 'Все' || p.category === artFilter;
-    const itemAuthor = p.author || 'Ганина Келехсаева';
+    const itemAuthor = p.author || 'Галина Келехсаева';
     const matchArtist = artistFilter === 'Все' || itemAuthor === artistFilter;
     return matchCategory && matchArtist;
   });
@@ -40,7 +40,7 @@ export default function GallerySection({
   return (
     <div className="space-y-8">
       {/* Динамическая шапка: меняется в зависимости от выбранного художника */}
-      {artistFilter === 'Ганина Келехсаева' && (
+      {artistFilter === 'Галина Келехсаева' && (
         <div className="museum-card rounded-2xl p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#8C3B2B]">
             <span className="px-3 py-1 bg-[#F5EBE8] rounded-full flex items-center gap-1.5">
@@ -180,7 +180,7 @@ export default function GallerySection({
                   <span className="text-xs text-[#7A7167] shrink-0">{painting.year}</span>
                 </div>
                 <p className="text-xs font-semibold text-[#8C3B2B]">
-                  {painting.author || 'Ганина Келехсаева'}
+                  {painting.author || 'Галина Келехсаева'}
                 </p>
                 <p className="text-xs text-[#7A7167]">{painting.technique}</p>
               </div>
