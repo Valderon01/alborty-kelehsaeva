@@ -8,13 +8,14 @@ export default function GalinaSection({
   setArtFilter,
   onSelectPainting,
   onOpenAddArt,
+  isAdmin,
   Icons
 }) {
-  const [subTab, setSubTab] = useState('gallery'); // 'gallery' | 'bio' | 'exhibitions'
+  const [subTab, setSubTab] = useState('bio'); // 'bio' | 'gallery' | 'exhibitions'
 
   const subTabs = [
-    { id: 'gallery', label: lang === 'ru' ? 'Галерея работ' : 'Куыстыты галерей' },
     { id: 'bio', label: lang === 'ru' ? 'Биография и педагогика' : 'Биографи ӕмӕ педагогикӕ' },
+    { id: 'gallery', label: lang === 'ru' ? 'Галерея работ' : 'Куыстыты галерей' },
     { id: 'exhibitions', label: lang === 'ru' ? 'Выставки и признание' : 'Равдыстытӕ ӕмӕ кады нысӕнттӕ' }
   ];
 
@@ -111,18 +112,35 @@ export default function GalinaSection({
         </div>
       </div>
 
-      {/* ПОДВКЛАДКА 1: ГАЛЕРЕЯ РАБОТ БАБУШКИ */}
+      {/* ПОДВКЛАДКА 1: БИОГРАФИЯ И ПЕДАГОГИКА */}
+      {subTab === 'bio' && (
+        <div className="museum-card rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base text-[#4A433D] leading-relaxed">
+          <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">
+            {lang === 'ru' ? 'Образование, творческий и педагогический путь' : 'Ахуырад, сфӕлдыстадон ӕмӕ педагогон фӕндаг'}
+          </h2>
+          <p>{t.galinaBio}</p>
+          <p>
+            {lang === 'ru'
+              ? 'Тбилисская академия художеств имени Аполлона Кутателадзе, которую Галина Кимичовна окончила с отличием в 1963 году, стала первым высшим художественным учебным заведением на Кавказе и одной из трёх академий художеств, функционировавших в СССР. Полученная академическая школа позволила ей воспитать не одно поколение осетинских живописцев сначала в стенах Цхинвальского художественного училища, а затем в Детской художественной школе.'
+              : 'Аполлон Кутателадзейы номыл Тбилисы аивӕдты академи, кӕцыйы Галинӕ сырх дипломимӕ каст фӕцис 1963 азы, уыдис Кавказы фыццаг уӕлдӕр аивадон ахуыргӕнӕндон. Уыцы бӕрзонд академион скъолайы фӕрцы уый схъомыл кодта бирӕ курдиатджын нывгӕнджыты Цхинвалы аивадон училищейы ӕмӕ Сывӕллӕтты аивадон скъолайы.'}
+          </p>
+        </div>
+      )}
+
+      {/* ПОДВКЛАДКА 2: ГАЛЕРЕЯ РАБОТ БАБУШКИ */}
       {subTab === 'gallery' && (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">{t.galleryTitle}</h2>
-              <button
-                onClick={onOpenAddArt}
-                className="px-3.5 py-1.5 bg-[#8C3B2B] text-white text-xs font-medium rounded-full hover:opacity-90 transition"
-              >
-                {t.addBtn}
-              </button>
+              {isAdmin && (
+                <button
+                  onClick={onOpenAddArt}
+                  className="px-3.5 py-1.5 bg-[#8C3B2B] text-white text-xs font-medium rounded-full hover:opacity-90 transition"
+                >
+                  {t.addBtn}
+                </button>
+              )}
             </div>
 
             <div className="flex gap-2 overflow-x-auto pb-1">
@@ -149,8 +167,8 @@ export default function GalinaSection({
               </p>
               <p className="text-sm text-[#5C544D] max-w-md mx-auto">
                 {lang === 'ru'
-                  ? 'Нажмите кнопку «+ Добавить», чтобы загрузить фотографии картин Галины Кимичовны Келехсаевой.'
-                  : 'Ныххӕцут «+ Бафтауын»-ыл, цӕмӕй Келехсаты Галинӕйы нывты къамтӕ бавӕрат.'}
+                  ? 'Здесь скоро появятся полотна Галины Кимичовны Келехсаевой.'
+                  : 'Ам тагъд фӕзындзысты Келехсаты Галинӕйы нывтӕ.'}
               </p>
             </div>
           ) : (
@@ -172,7 +190,7 @@ export default function GalinaSection({
                       <div className="p-6 text-center space-y-2 text-[#7A7167]">
                         <Icons.Palette className="w-8 h-8 mx-auto text-[#8C3B2B]" />
                         <span className="block text-xs font-medium">
-                          {lang === 'ru' ? 'Нажмите «+ Добавить», чтобы загрузить фото полотна' : 'Нывы къам бавӕрут'}
+                          {lang === 'ru' ? 'Фото полотна готовится к публикации' : 'Нывы къам цӕттӕ кӕны'}
                         </span>
                       </div>
                     )}
@@ -188,21 +206,6 @@ export default function GalinaSection({
               ))}
             </div>
           )}
-        </div>
-      )}
-
-      {/* ПОДВКЛАДКА 2: БИОГРАФИЯ И ПЕДАГОГИКА */}
-      {subTab === 'bio' && (
-        <div className="museum-card rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base text-[#4A433D] leading-relaxed">
-          <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">
-            {lang === 'ru' ? 'Образование, творческий и педагогический путь' : 'Ахуырад, сфӕлдыстадон ӕмӕ педагогон фӕндаг'}
-          </h2>
-          <p>{t.galinaBio}</p>
-          <p>
-            {lang === 'ru'
-              ? 'Тбилисская академия художеств имени Аполлона Кутателадзе, которую Галина Кимичовна окончила с отличием в 1963 году, стала первым высшим художественным учебным заведением на Кавказе и одной из трёх академий художеств, функционировавших в СССР. Полученная академическая школа позволила ей воспитать не одно поколение осетинских живописцев сначала в стенах Цхинвальского художественного училища, а затем в Детской художественной школе.'
-              : 'Аполлон Кутателадзейы номыл Тбилисы аивӕдты академи, кӕцыйы Галинӕ сырх дипломимӕ каст фӕцис 1963 азы, уыдис Кавказы фыццаг уӕлдӕр аивадон ахуыргӕнӕндон. Уыцы бӕрзонд академион скъолайы фӕрцы уый схъомыл кодта бирӕ курдиатджын нывгӕнджыты Цхинвалы аивадон училищейы ӕмӕ Сывӕллӕтты аивадон скъолайы.'}
-          </p>
         </div>
       )}
 
