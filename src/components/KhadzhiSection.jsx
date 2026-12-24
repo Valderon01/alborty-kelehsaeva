@@ -287,29 +287,50 @@ export default function KhadzhiSection({
 
       {subTab === 'links' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {KHADZHI_ARCHIVE.externalLinks.map((link, idx) => (
-            <a
-              key={idx}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="museum-card rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-[#2B547E]"
-            >
-              <div className="space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#2B547E]">
-                  {link.source}
+          {KHADZHI_ARCHIVE.externalLinks.map((link, idx) =>
+            link.pdfUrl ? (
+              <div
+                key={idx}
+                onClick={() => setReadingBook(link)}
+                className="museum-card rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-[#2B547E] cursor-pointer"
+              >
+                <div className="space-y-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#2B547E]">
+                    {link.source}
+                  </span>
+                  <h3 className="font-serif text-xl font-bold text-[#1F1C1A]">
+                    {link.title}
+                  </h3>
+                </div>
+                <span className="text-sm font-semibold text-[#8C3B2B]">
+                  {lang === 'ru' ? 'Читать книгу 📖' : 'Чиныг кӕсын 📖'}
                 </span>
-                <h3 className="font-serif text-xl font-bold text-[#1F1C1A]">
-                  {link.title}
-                </h3>
               </div>
-              <span className="text-sm font-semibold text-[#8C3B2B]">
-                {lang === 'ru' ? 'Открыть источник в новой вкладке →' : 'Ног рудзынджы бакӕнын →'}
-              </span>
-            </a>
-          ))}
+            ) : (
+              <a
+                key={idx}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="museum-card rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-[#2B547E]"
+              >
+                <div className="space-y-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#2B547E]">
+                    {link.source}
+                  </span>
+                  <h3 className="font-serif text-xl font-bold text-[#1F1C1A]">
+                    {link.title}
+                  </h3>
+                </div>
+                <span className="text-sm font-semibold text-[#8C3B2B]">
+                  {lang === 'ru' ? 'Открыть источник в новой вкладке →' : 'Ног рудзынджы бакӕнын →'}
+                </span>
+              </a>
+            )
+          )}
         </div>
       )}
+
 
       {/* Окно просмотра аннотации книги или научного труда */}
       {selectedInfoItem && (
