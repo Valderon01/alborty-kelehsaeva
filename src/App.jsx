@@ -346,6 +346,17 @@ const showNextItem = (e) => {
   const nextIndex = (currentLightboxIndex + 1) % allLightboxItems.length;
   setSelectedPainting(allLightboxItems[nextIndex]);
 };
+  useEffect(() => {
+    if (!selectedPainting) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'ArrowLeft') showPrevItem();
+      else if (e.key === 'ArrowRight') showNextItem();
+      else if (e.key === 'Escape') setSelectedPainting(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPainting, currentLightboxIndex]);
+
 
 
   useEffect(() => { localStorage.setItem('family_paintings', JSON.stringify(paintings)); }, [paintings]);
@@ -957,7 +968,7 @@ const showNextItem = (e) => {
             className="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl select-none"
             style={{ touchAction: 'pan-y' }}
           >
-            <div className="relative bg-[#1A1817] flex items-center justify-center max-h-[70vh]">
+            <div className="relative bg-[#1A1817] flex items-center justify-center min-h-[300px] max-h-[70vh]">
               <img
                 src={selectedPainting.image}
                 alt={selectedPainting.title}
@@ -968,29 +979,32 @@ const showNextItem = (e) => {
               {/* Кнопка "Назад" */}
               {currentLightboxIndex !== -1 && (
                 <button
+                  type="button"
                   onClick={showPrevItem}
                   aria-label="Предыдущее фото"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white p-2.5 rounded-full transition"
+                  className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 flex items-center justify-center rounded-full bg-black/75 hover:bg-[#8C3B2B] text-white border border-white/50 shadow-xl transition cursor-pointer"
                 >
-                  <span className="text-2xl leading-none px-1">‹</span>
+                  <span className="text-2xl leading-none pb-1">‹</span>
                 </button>
               )}
 
               {/* Кнопка "Вперёд" */}
               {currentLightboxIndex !== -1 && (
                 <button
+                  type="button"
                   onClick={showNextItem}
                   aria-label="Следующее фото"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white p-2.5 rounded-full transition"
+                  className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 flex items-center justify-center rounded-full bg-black/75 hover:bg-[#8C3B2B] text-white border border-white/50 shadow-xl transition cursor-pointer"
                 >
-                  <span className="text-2xl leading-none px-1">›</span>
+                  <span className="text-2xl leading-none pb-1">›</span>
                 </button>
               )}
 
               {/* Кнопка закрытия */}
               <button
+                type="button"
                 onClick={() => setSelectedPainting(null)}
-                className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition"
+                className="absolute top-4 right-4 z-20 bg-black/75 hover:bg-[#8C3B2B] text-white border border-white/40 p-2 rounded-full transition cursor-pointer"
               >
                 <Icons.X className="w-5 h-5" />
               </button>
@@ -1013,6 +1027,7 @@ const showNextItem = (e) => {
           </div>
         </div>
       )}
+
 
 
       {/* МОДАЛЬНОЕ ОКНО: ДОБАВИТЬ КАРТИНУ / СТИХ / ФОТО */}
