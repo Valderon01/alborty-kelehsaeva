@@ -474,11 +474,65 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
           style={{
             height: '3px',
             background: 'linear-gradient(90deg, transparent 0%, #C4944C 25%, #8C3B2B 50%, #C4944C 75%, transparent 100%)',
-            opacity: 0.85
+            opacity: 0.85,
+            position: 'relative',
+            zIndex: 2
           }}
         />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+        {/* Деликатный фон: силуэты гор и деревьев Южной Осетии по краям шапки */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            pointerEvents: 'none',
+            overflow: 'hidden',
+            opacity: 0.12,
+            zIndex: 0
+          }}
+        >
+          <svg
+            viewBox="0 0 1440 90"
+            preserveAspectRatio="xMidYMax slice"
+            style={{ width: '100%', height: '100%', display: 'block' }}
+          >
+            {/* Мягкий силуэт дальних гор */}
+            <path
+              d="M0,90 L0,52 L110,22 L230,58 L350,18 L480,65 L620,45 L780,68 L940,26 L1090,62 L1230,16 L1360,50 L1440,32 L1440,90 Z"
+              fill="#6E5D4F"
+            />
+            {/* Группа деревьев слева */}
+            <g fill="#4A5D3F">
+              <polygon points="45,90 62,34 79,90" />
+              <polygon points="49,68 62,24 75,68" />
+              <polygon points="82,90 96,46 110,90" />
+              <polygon points="118,90 138,28 158,90" />
+              <polygon points="123,64 138,18 153,64" />
+              <polygon points="164,90 178,50 192,90" />
+              <circle cx="222" cy="64" r="18" />
+              <circle cx="238" cy="68" r="14" />
+              <rect x="220" y="74" width="4" height="16" />
+            </g>
+            {/* Группа деревьев справа */}
+            <g fill="#4A5D3F">
+              <circle cx="1210" cy="66" r="16" />
+              <circle cx="1226" cy="62" r="19" />
+              <rect x="1222" y="74" width="4" height="16" />
+              <polygon points="1265,90 1283,30 1301,90" />
+              <polygon points="1270,66 1283,20 1296,66" />
+              <polygon points="1310,90 1324,48 1338,90" />
+              <polygon points="1348,90 1368,26 1388,90" />
+              <polygon points="1353,64 1368,16 1383,64" />
+              <polygon points="1395,90 1409,46 1423,90" />
+            </g>
+          </svg>
+        </div>
+
+        <div
+          className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4"
+          style={{ position: 'relative', zIndex: 1 }}
+        >
           {/* Логотип и вензель */}
           <button
             onClick={() => handleNavClick('home')}
@@ -515,7 +569,7 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
           <nav
             className="hidden md:flex items-center gap-1.5 p-1 rounded-full"
             style={{
-              backgroundColor: 'rgba(239, 230, 213, 0.65)',
+              backgroundColor: 'rgba(239, 230, 213, 0.78)',
               border: '1px solid rgba(196, 148, 76, 0.3)'
             }}
           >
@@ -586,7 +640,10 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
 
         {/* Выпадающее меню для телефона */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#FAF8F5] border-b border-[#E6DFD5] px-4 pt-2 pb-4 space-y-1 shadow-lg">
+          <div
+            className="md:hidden bg-[#FAF8F5] border-b border-[#E6DFD5] px-4 pt-2 pb-4 space-y-1 shadow-lg"
+            style={{ position: 'relative', zIndex: 2 }}
+          >
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -608,6 +665,7 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
           </div>
         )}
       </header>
+
 
       {/* ОСНОВНОЙ КОНТЕНТ */}
       <main className="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
