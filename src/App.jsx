@@ -295,6 +295,7 @@ export default function App() {
   });
 
   const [selectedPainting, setSelectedPainting] = useState(null);
+  const [touchStartX, setTouchStartX] = useState(null);
   const [poemLang, setPoemLang] = useState('ru');
   const [artFilter, setArtFilter] = useState('Все');
   const [artistFilter, setArtistFilter] = useState('Все');
