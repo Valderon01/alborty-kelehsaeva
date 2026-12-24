@@ -953,7 +953,40 @@ const showNextItem = (e) => {
         <div
           onClick={() => setSelectedPainting(null)}
           className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+          style={{ position: 'fixed', inset: 0, zIndex: 50 }}
         >
+          {/* Кнопка "Назад" ВНЕ окна (слева на тёмном фоне, только на ПК) */}
+          {currentLightboxIndex !== -1 && (
+            <button
+              type="button"
+              onClick={showPrevItem}
+              aria-label="Предыдущее фото"
+              className="hidden md:flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#8C3B2B] hover:border-[#C5A059]"
+              style={{
+                position: 'fixed',
+                left: '28px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                zIndex: 60,
+                width: '52px',
+                height: '52px',
+                borderRadius: '50%',
+                backgroundColor: 'rgba(255, 255, 255, 0.12)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                color: '#FFFFFF',
+                cursor: 'pointer',
+                padding: 0
+              }}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '2px' }}>
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+          )}
+
+          {/* Само белое окно с фото */}
           <div
             onClick={(e) => e.stopPropagation()}
             onTouchStart={(e) => setTouchStartX(e.changedTouches[0].clientX)}
@@ -965,92 +998,21 @@ const showNextItem = (e) => {
               setTouchStartX(null);
             }}
             className="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl select-none"
-            style={{ touchAction: 'pan-y', position: 'relative' }}
+            style={{ touchAction: 'pan-y', position: 'relative', zIndex: 55 }}
           >
-            <div
-              className="relative bg-[#1A1817] flex items-center justify-center max-h-[70vh]"
-              style={{ position: 'relative' }}
-            >
+            <div className="relative bg-[#1A1817] flex items-center justify-center max-h-[70vh]">
               <img
                 src={selectedPainting.image}
                 alt={selectedPainting.title}
                 draggable="false"
                 className="max-h-[70vh] w-auto object-contain"
-                style={{ position: 'relative', zIndex: 1 }}
               />
-
-              {/* Кнопка "Назад" слева (только для ПК) */}
-              {currentLightboxIndex !== -1 && (
-                <button
-                  type="button"
-                  onClick={showPrevItem}
-                  aria-label="Предыдущее фото"
-                  className="hidden md:flex items-center justify-center transition-all duration-200 hover:scale-105 hover:bg-[#8C3B2B] hover:border-[#C5A059]"
-                  style={{
-                    position: 'absolute',
-                    left: '20px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    zIndex: 50,
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '50%',
-                    backgroundColor: 'rgba(31, 28, 26, 0.55)',
-                    backdropFilter: 'blur(8px)',
-                    WebkitBackdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(230, 223, 213, 0.35)',
-                    color: '#FAF8F5',
-                    cursor: 'pointer',
-                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
-                    padding: 0
-                  }}
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '2px' }}>
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
-                </button>
-              )}
-
-              {/* Кнопка "Вперёд" справа (только для ПК) */}
-              {currentLightboxIndex !== -1 && (
-                <button
-                  type="button"
-                  onClick={showNextItem}
-                  aria-label="Следующее фото"
-                  className="hidden md:flex items-center justify-center transition-all duration-200 hover:scale-105 hover:bg-[#8C3B2B] hover:border-[#C5A059]"
-                  style={{
-                    position: 'absolute',
-                    right: '20px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    zIndex: 50,
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '50%',
-                    backgroundColor: 'rgba(31, 28, 26, 0.55)',
-                    backdropFilter: 'blur(8px)',
-                    WebkitBackdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(230, 223, 213, 0.35)',
-                    color: '#FAF8F5',
-                    cursor: 'pointer',
-                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
-                    padding: 0
-                  }}
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '2px' }}>
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </button>
-              )}
-
-
 
               {/* Кнопка закрытия */}
               <button
                 type="button"
                 onClick={() => setSelectedPainting(null)}
                 className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition"
-                style={{ zIndex: 50 }}
               >
                 <Icons.X className="w-5 h-5" />
               </button>
@@ -1071,8 +1033,40 @@ const showNextItem = (e) => {
               )}
             </div>
           </div>
+
+          {/* Кнопка "Вперёд" ВНЕ окна (справа на тёмном фоне, только на ПК) */}
+          {currentLightboxIndex !== -1 && (
+            <button
+              type="button"
+              onClick={showNextItem}
+              aria-label="Следующее фото"
+              className="hidden md:flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-[#8C3B2B] hover:border-[#C5A059]"
+              style={{
+                position: 'fixed',
+                right: '28px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                zIndex: 60,
+                width: '52px',
+                height: '52px',
+                borderRadius: '50%',
+                backgroundColor: 'rgba(255, 255, 255, 0.12)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                color: '#FFFFFF',
+                cursor: 'pointer',
+                padding: 0
+              }}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '2px' }}>
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          )}
         </div>
       )}
+
 
 
 
