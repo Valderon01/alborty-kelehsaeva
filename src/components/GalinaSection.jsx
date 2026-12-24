@@ -44,7 +44,7 @@ useEffect(() => {
 
   return (
     <div className="space-y-8">
-      {/* Именная шапка-визитка Ганины Кимовны */}
+      {/* Именная шапка-визитка Галины Кимовны */}
       <div className="museum-card rounded-2xl p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#8C3B2B]">
           <span className="px-3 py-1 bg-[#F5EBE8] rounded-full flex items-center gap-1.5">
@@ -175,7 +175,7 @@ useEffect(() => {
               </p>
               <p className="text-sm text-[#5C544D] max-w-md mx-auto">
                 {lang === 'ru'
-                  ? 'Здесь скоро появятся полотна Ганины Кимовны Келехсаевой.'
+                  ? 'Здесь скоро появятся полотна Галины Кимовны Келехсаевой.'
                   : 'Ам тагъд фӕзындзысты Челæхсатæ Ганинӕйы нывтӕ.'}
               </p>
             </div>
