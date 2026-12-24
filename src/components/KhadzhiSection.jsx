@@ -214,23 +214,27 @@ useEffect(() => {
                     <p className="font-semibold text-[#1F1C1A]">{b.titleOs}</p>
                     <p className="text-[#5C544D]">{b.titleRu}</p>
                   </div>
-                  {b.pdfUrl ? (
-                    <button
-                      onClick={() => setReadingBook(b)}
-                      className="px-3 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full shrink-0 hover:opacity-90 transition"
-                    >
-                      {lang === 'ru' ? 'Читать 📖' : 'Кӕсын 📖'}
-                    </button>
-                  ) : b.content ? (
-                    <button
-                      onClick={() => setSelectedInfoItem(b)}
-                      className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full shrink-0 hover:bg-[#EBF0F5] transition"
-                    >
-                      {lang === 'ru' ? 'О книге' : 'Уый тыххӕй'}
-                    </button>
-                  ) : null}
+                  <div className="flex flex-col items-end gap-1.5 shrink-0">
+                    {b.pdfUrl && (
+                      <button
+                        onClick={() => setReadingBook(b)}
+                        className="px-3 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full hover:opacity-90 transition"
+                      >
+                        {lang === 'ru' ? 'Читать 📖' : 'Кӕсын 📖'}
+                      </button>
+                    )}
+                    {(b.contentRu || b.contentOs || b.content) && (
+                      <button
+                        onClick={() => setSelectedInfoItem(b)}
+                        className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full hover:bg-[#EBF0F5] transition"
+                      >
+                        {lang === 'ru' ? 'Подробнее' : 'Лӕмбынӕг'}
+                      </button>
+                    )}
+                  </div>
                 </li>
               ))}
+
             </ul>
           </div>
 
@@ -246,23 +250,27 @@ useEffect(() => {
                     <p className="font-semibold text-[#1F1C1A]">{p.titleOs}</p>
                     <p className="text-[#5C544D]">{p.titleRu}</p>
                   </div>
-                  {p.pdfUrl ? (
-                    <button
-                      onClick={() => setReadingBook(p)}
-                      className="px-3 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full shrink-0 hover:opacity-90 transition"
-                    >
-                      {lang === 'ru' ? 'Читать 📖' : 'Кӕсын 📖'}
-                    </button>
-                  ) : p.content ? (
-                    <button
-                      onClick={() => setSelectedInfoItem(p)}
-                      className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full shrink-0 hover:bg-[#EBF0F5] transition"
-                    >
-                      {lang === 'ru' ? 'Подробнее' : 'Лӕмбынӕг'}
-                    </button>
-                  ) : null}
+                  <div className="flex flex-col items-end gap-1.5 shrink-0">
+                    {p.pdfUrl && (
+                      <button
+                        onClick={() => setReadingBook(p)}
+                        className="px-3 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full hover:opacity-90 transition"
+                      >
+                        {lang === 'ru' ? 'Читать 📖' : 'Кӕсын 📖'}
+                      </button>
+                    )}
+                    {(p.contentRu || p.contentOs || p.content) && (
+                      <button
+                        onClick={() => setSelectedInfoItem(p)}
+                        className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full hover:bg-[#EBF0F5] transition"
+                      >
+                        {lang === 'ru' ? 'Подробнее' : 'Лӕмбынӕг'}
+                      </button>
+                    )}
+                  </div>
                 </li>
               ))}
+
             </ul>
           </div>
 
@@ -284,10 +292,10 @@ useEffect(() => {
                         onClick={() => setReadingBook(s)}
                         className="px-3 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full hover:bg-[#1F3F60] transition flex items-center gap-1.5"
                       >
-                        {lang === 'ru' ? 'Читать' : 'Кӕсын'}
+                        {lang === 'ru' ? 'Читать 📖' : 'Кӕсын 📖'}
                       </button>
                     )}
-                    {s.content && (
+                    {(s.contentRu || s.contentOs || s.content) && (
                       <button
                         onClick={() => setSelectedInfoItem(s)}
                         className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full hover:bg-[#EBF0F5] transition"
@@ -298,6 +306,7 @@ useEffect(() => {
                   </div>
                 </li>
               ))}
+
             </ul>
           </div>
 
@@ -359,7 +368,7 @@ useEffect(() => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-4 shadow-2xl"
+            className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -381,11 +390,14 @@ useEffect(() => {
               </button>
             </div>
             <p className="text-sm sm:text-base text-[#4A433D] leading-relaxed whitespace-pre-wrap pt-2 border-t border-[#E6DFD5]">
-              {selectedInfoItem.content}
+              {lang === 'ru'
+                ? (selectedInfoItem.contentRu || selectedInfoItem.contentOs || selectedInfoItem.content)
+                : (selectedInfoItem.contentOs || selectedInfoItem.contentRu || selectedInfoItem.content)}
             </p>
           </div>
         </div>
       )}
+
 
       <BookReaderModal
         book={readingBook}
