@@ -13,74 +13,74 @@ import GuestbookSection from './components/GuestbookSection';
 const Icons = {
   Palette: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+      <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
     </svg>
   ),
   BookOpen: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
     </svg>
   ),
   Heart: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
     </svg>
   ),
   Info: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+      <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
     </svg>
   ),
   Menu: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+      <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
     </svg>
   ),
   X: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      <path d="M18 6 6 18" /><path d="m6 6 12 12" />
     </svg>
   ),
   Maximize2: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/>
+      <polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" x2="14" y1="3" y2="10" /><line x1="3" x2="10" y1="21" y2="14" />
     </svg>
   ),
   Calendar: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+      <rect width="18" height="18" x="3" y="4" rx="2" ry="2" /><line x1="16" x2="16" y1="2" y2="6" /><line x1="8" x2="8" y1="2" y2="6" /><line x1="3" x2="21" y1="10" y2="10" />
     </svg>
   ),
   Award: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+      <circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
     </svg>
   ),
   Feather: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" x2="2" y1="8" y2="22"/><line x1="17.5" x2="9" y1="15" y2="15"/>
+      <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" /><line x1="16" x2="2" y1="8" y2="22" /><line x1="17.5" x2="9" y1="15" y2="15" />
     </svg>
   ),
   Camera: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
+      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" />
     </svg>
   ),
   Plus: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
     </svg>
   ),
   Globe: (props) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
     </svg>
   )
 };
 
 // --- СЛОВАРЬ ПЕРЕВОДА (РУССКИЙ / ИРОНАУ) ---
 const TRANSLATIONS = {
-    ru: {
+  ru: {
     brandTitle: 'Келехсаева & Алборты',
     brandSub: 'Искусство и слово Южной Осетии',
     navHome: 'Главная',
@@ -139,63 +139,63 @@ const TRANSLATIONS = {
     modalSaveBtn: 'Сохранить на сайте'
   },
   os: {
-  brandTitle: 'Келехсаты & Ӕлборты',
-  brandSub: 'Хуссар Ирыстоны аивад ӕмӕ дзырд',
-  navHome: 'Сӕйраг',
-  navGalina: 'Келехсаты Галинӕ',
-  navKhadzhi: 'Ӕлборты Хаджи-Умар',
-  navDynasty: 'Династи',
-  navTogether: 'Иумӕ',
-  navAbout: 'Мах тыххӕй',
-  addBtn: '+ Бафтауын',
-  heroBadge: 'Бинонты бынтӕ ӕмӕ культурӕ',
-  heroTitle: 'Райгуырӕн зӕххы ахорӕнтӕ ӕмӕ зӕрдӕйы поэзи',
-  heroDesc: 'Хуссар Ирыстоны культурӕйы зындгонд архайджытӕ — нывгӕнӕг Келехсаты Галинӕ ӕмӕ профессор, поэт Ӕлборты Хаджи-Умары цард ӕмӕ сфӕлдыстады архив.',
-  galinaTag: 'Нывкӕнынад',
-  galinaName: 'Келехсаты Галинӕ',
-  galinaRole: 'Сгуыхт нывгӕнӕг • Сгуыхт педагог',
-  galinaCardDesc: 'Тбилисы аивӕдты академи сырх дипломимӕ каст чи фӕцис, Хуссар Ирыстоны нывгӕнджыты цӕдисы уӕнг, Цхинвалы аивадон училищейы ӕмӕ сывӕллӕтты аивадон скъолайы ахуыргӕнӕг.',
-  galinaOpen: 'Нывты галерей ӕмӕ биографи бакӕнын',
-  galinaUnion: 'Хуссар Ирыстоны нывгӕнджыты цӕдисы уӕнг',
-  galinaBio: 'Келехсаты Кимичы чызг Галинӕ райгуырдис 1937 азы 17 ноябры Дзауы районы Мугуты хъӕуы (Хъеуцъе). Каст фӕцис Хъеуцъейы астӕуккаг скъола, Цхинвалы аивадон училище (1953–1957) ӕмӕ сырх дипломимӕ — Аполлон Кутателадзейы номыл Тбилисы аивӕдты академи (1963). Цхинвалмӕ куы сыздӕхт, уӕд ахуыр кодта Цхинвалы аивадон училищейы, фӕстӕдӕр та — Сывӕллӕтты аивадон скъолайы. Хорзӕхджынгонд у «Сгуыхт нывгӕнӕджы» ӕмӕ «Сгуыхт педагоджы» нӕмттӕй.',
-  galleryTitle: 'Куыстыты галерей',
-  filterAll: 'Иууылдӕр',
-  filterLandscape: 'Пейзаж',
-  filterStill: 'Натюрморт',
-  filterPortrait: 'Портрет',
-  khadzhiTag: 'Поэзи ӕмӕ зонад',
-  khadzhiName: 'Ӕлборты Хаджи-Умар',
-  khadzhiDates: '1939 азы 15 июль — 2011 азы 30 мартъи',
-  khadzhiRole: 'Профессор, поэт, литературӕиртасӕг',
-  khadzhiDegree: 'Профессор, филологон зонӕдты кандидат',
-  khadzhiCardDesc: 'Профессор, поэт, ирон ӕвзаг ӕмӕ литературӕйы критик, журнал «Фидиуӕг»-ы редактор, Хуссар Ирыстоны Ӕфсӕддон арды тексты автор.',
-  khadzhiOpen: 'Ӕмдзӕвгӕтӕ ӕмӕ биографи кӕсын',
-  khadzhiBio1: 'Райгуырдис 1939 азы 15 июлы зӕхкусӕг бинонты ӕхсӕн Хуссар Ирыстоны Сарабучы хъӕуы. Каст фӕцис Цхинвалы педагогон училище ӕмӕ Хуссар Ирыстоны паддзахадон педагогон институты филологон факультет (1964). Йӕ фыццаг ӕмдзӕвгӕ мыхуыры рацыдис журнал «Фидиуӕг»-ы 1955 азы, 1964 азы та рацыдис йӕ фыццаг чиныг «Фӕдосин».',
-  khadzhiBio2: 'Каст фӕцис Тбилисы университеты аспирантурӕ, бахъахъхъӕдта диссертаци «Ирон литературон критикӕ 30-ӕм азты». Куыста газет «Советон Ирыстон»-ы («Хурзӕрин»), уыдис журнал «Фидиуӕг»-ы редактор, Ванеты Захары номыл Хуссар Ирыстоны зонад-иртасӕн институты ирон литературӕйы хайады сӕргълӕууӕг, профессор.',
-  khadzhiBio3: 'Ирон поэзийы сфидар кодта верлибр. Йӕ сфӕлдыстады сӕрмагонд бынат ахсы цикл «Зӕрдӕйы цӕстытӕй». 80-ӕм азты кӕрон активонӕй архайдта ӕхсӕнадон царды, ныффыста Республикӕ Хуссар Ирыстоны Ӕфсӕддон арды текст.',
-  worksTitle: 'Сӕйраг куыстытӕ',
-  poemsTitle: 'Ӕвзӕрст ӕмдзӕвгӕтӕ ӕмӕ поэмӕтӕ',
-  togetherBannerTitle: 'Иумӕ: бинонты къамты архив',
-  togetherBannerDesc: 'Иумӕйаг къамтӕ, мысинӕгтӕ ӕмӕ бинонты цардӕй нывтӕ.',
-  togetherBannerBtn: 'Архивмӕ кӕсын',
-  togetherTitle: 'Иумӕ. Бинонты альбом ӕмӕ хроникӕ',
-  togetherDesc: 'Зӕрдӕмӕхъарм уысмтӕ, Галинӕ ӕмӕ Хаджи-Умары иумӕйаг къамтӕ, сӕ цот ӕмӕ хӕлӕрттимӕ фембӕлдтытӕ.',
-  aboutBadge: 'Мысынад ӕмӕ арфӕ',
-  aboutTitle: 'Проекты тыххӕй',
-  aboutText1: 'Ацы сайт арӕзт ӕрцыдис нӕ бинонты сфӕлдыстадон бынтӕ бахъахъхъӕныны тыххӕй — Хуссар Ирыстоны Адӕмон нывгӕнӕг, сгуыхт педагог Келехсаты Галинӕ ӕмӕ профессор, поэт Ӕлборты Несторы фырт Хаджи-Умары номыл.',
-  aboutText2: 'Ам ӕмбырд сты райгуырӕн хӕхты рӕсугъддзинад чи ӕвдисы, уыцы нывтӕ ӕмӕ ирон адӕмы зӕрдӕйы уаг чи хӕссы, уыцы поэтикон рӕнхъытӕ.',
-  creatorLabel: 'Сайты автор ӕмӕ аразӕг',
-  creatorName: 'Цыбырты Алексеевы фырт Людвиг',
-  creatorSub: 'Уарзондзинад ӕмӕ сӕрыстырдзинадимӕ нӕ нана, нӕ дада ӕмӕ нӕ династийӕ',
-  footerCopy: 'Келехсаты Галинӕ ӕмӕ Ӕлборты Хаджи-Умары бынтӕ',
-  footerAuthor: 'Сайты аразӕг: Цыбырты Людвиг',
-  modalAddTitle: 'Архивмӕ ӕрмӕг бафтауын',
-  modalTypeLabel: 'Кӕдӕм бафтауӕм?',
-  modalTypeArt: 'Ныв (Келехсаты Галинӕ / Династи)',
-  modalTypePoem: 'Ӕлборты Хаджи-Умары ӕмдзӕвгӕ',
-  modalTypePhoto: 'Бинонты къам (Иумӕ)',
-  modalSaveBtn: 'Сайтыл бавӕрын'
-}
+    brandTitle: 'Келехсаты & Ӕлборты',
+    brandSub: 'Хуссар Ирыстоны аивад ӕмӕ дзырд',
+    navHome: 'Сӕйраг',
+    navGalina: 'Келехсаты Галинӕ',
+    navKhadzhi: 'Ӕлборты Хаджи-Умар',
+    navDynasty: 'Династи',
+    navTogether: 'Иумӕ',
+    navAbout: 'Мах тыххӕй',
+    addBtn: '+ Бафтауын',
+    heroBadge: 'Бинонты бынтӕ ӕмӕ культурӕ',
+    heroTitle: 'Райгуырӕн зӕххы ахорӕнтӕ ӕмӕ зӕрдӕйы поэзи',
+    heroDesc: 'Хуссар Ирыстоны культурӕйы зындгонд архайджытӕ — нывгӕнӕг Келехсаты Галинӕ ӕмӕ профессор, поэт Ӕлборты Хаджи-Умары цард ӕмӕ сфӕлдыстады архив.',
+    galinaTag: 'Нывкӕнынад',
+    galinaName: 'Келехсаты Галинӕ',
+    galinaRole: 'Сгуыхт нывгӕнӕг • Сгуыхт педагог',
+    galinaCardDesc: 'Тбилисы аивӕдты академи сырх дипломимӕ каст чи фӕцис, Хуссар Ирыстоны нывгӕнджыты цӕдисы уӕнг, Цхинвалы аивадон училищейы ӕмӕ сывӕллӕтты аивадон скъолайы ахуыргӕнӕг.',
+    galinaOpen: 'Нывты галерей ӕмӕ биографи бакӕнын',
+    galinaUnion: 'Хуссар Ирыстоны нывгӕнджыты цӕдисы уӕнг',
+    galinaBio: 'Келехсаты Кимичы чызг Галинӕ райгуырдис 1937 азы 17 ноябры Дзауы районы Мугуты хъӕуы (Хъеуцъе). Каст фӕцис Хъеуцъейы астӕуккаг скъола, Цхинвалы аивадон училище (1953–1957) ӕмӕ сырх дипломимӕ — Аполлон Кутателадзейы номыл Тбилисы аивӕдты академи (1963). Цхинвалмӕ куы сыздӕхт, уӕд ахуыр кодта Цхинвалы аивадон училищейы, фӕстӕдӕр та — Сывӕллӕтты аивадон скъолайы. Хорзӕхджынгонд у «Сгуыхт нывгӕнӕджы» ӕмӕ «Сгуыхт педагоджы» нӕмттӕй.',
+    galleryTitle: 'Куыстыты галерей',
+    filterAll: 'Иууылдӕр',
+    filterLandscape: 'Пейзаж',
+    filterStill: 'Натюрморт',
+    filterPortrait: 'Портрет',
+    khadzhiTag: 'Поэзи ӕмӕ зонад',
+    khadzhiName: 'Ӕлборты Хаджи-Умар',
+    khadzhiDates: '1939 азы 15 июль — 2011 азы 30 мартъи',
+    khadzhiRole: 'Профессор, поэт, литературӕиртасӕг',
+    khadzhiDegree: 'Профессор, филологон зонӕдты кандидат',
+    khadzhiCardDesc: 'Профессор, поэт, ирон ӕвзаг ӕмӕ литературӕйы критик, журнал «Фидиуӕг»-ы редактор, Хуссар Ирыстоны Ӕфсӕддон арды тексты автор.',
+    khadzhiOpen: 'Ӕмдзӕвгӕтӕ ӕмӕ биографи кӕсын',
+    khadzhiBio1: 'Райгуырдис 1939 азы 15 июлы зӕхкусӕг бинонты ӕхсӕн Хуссар Ирыстоны Сарабучы хъӕуы. Каст фӕцис Цхинвалы педагогон училище ӕмӕ Хуссар Ирыстоны паддзахадон педагогон институты филологон факультет (1964). Йӕ фыццаг ӕмдзӕвгӕ мыхуыры рацыдис журнал «Фидиуӕг»-ы 1955 азы, 1964 азы та рацыдис йӕ фыццаг чиныг «Фӕдосин».',
+    khadzhiBio2: 'Каст фӕцис Тбилисы университеты аспирантурӕ, бахъахъхъӕдта диссертаци «Ирон литературон критикӕ 30-ӕм азты». Куыста газет «Советон Ирыстон»-ы («Хурзӕрин»), уыдис журнал «Фидиуӕг»-ы редактор, Ванеты Захары номыл Хуссар Ирыстоны зонад-иртасӕн институты ирон литературӕйы хайады сӕргълӕууӕг, профессор.',
+    khadzhiBio3: 'Ирон поэзийы сфидар кодта верлибр. Йӕ сфӕлдыстады сӕрмагонд бынат ахсы цикл «Зӕрдӕйы цӕстытӕй». 80-ӕм азты кӕрон активонӕй архайдта ӕхсӕнадон царды, ныффыста Республикӕ Хуссар Ирыстоны Ӕфсӕддон арды текст.',
+    worksTitle: 'Сӕйраг куыстытӕ',
+    poemsTitle: 'Ӕвзӕрст ӕмдзӕвгӕтӕ ӕмӕ поэмӕтӕ',
+    togetherBannerTitle: 'Иумӕ: бинонты къамты архив',
+    togetherBannerDesc: 'Иумӕйаг къамтӕ, мысинӕгтӕ ӕмӕ бинонты цардӕй нывтӕ.',
+    togetherBannerBtn: 'Архивмӕ кӕсын',
+    togetherTitle: 'Иумӕ. Бинонты альбом ӕмӕ хроникӕ',
+    togetherDesc: 'Зӕрдӕмӕхъарм уысмтӕ, Галинӕ ӕмӕ Хаджи-Умары иумӕйаг къамтӕ, сӕ цот ӕмӕ хӕлӕрттимӕ фембӕлдтытӕ.',
+    aboutBadge: 'Мысынад ӕмӕ арфӕ',
+    aboutTitle: 'Проекты тыххӕй',
+    aboutText1: 'Ацы сайт арӕзт ӕрцыдис нӕ бинонты сфӕлдыстадон бынтӕ бахъахъхъӕныны тыххӕй — Хуссар Ирыстоны Адӕмон нывгӕнӕг, сгуыхт педагог Келехсаты Галинӕ ӕмӕ профессор, поэт Ӕлборты Несторы фырт Хаджи-Умары номыл.',
+    aboutText2: 'Ам ӕмбырд сты райгуырӕн хӕхты рӕсугъддзинад чи ӕвдисы, уыцы нывтӕ ӕмӕ ирон адӕмы зӕрдӕйы уаг чи хӕссы, уыцы поэтикон рӕнхъытӕ.',
+    creatorLabel: 'Сайты автор ӕмӕ аразӕг',
+    creatorName: 'Цыбырты Алексеевы фырт Людвиг',
+    creatorSub: 'Уарзондзинад ӕмӕ сӕрыстырдзинадимӕ нӕ нана, нӕ дада ӕмӕ нӕ династийӕ',
+    footerCopy: 'Келехсаты Галинӕ ӕмӕ Ӕлборты Хаджи-Умары бынтӕ',
+    footerAuthor: 'Сайты аразӕг: Цыбырты Людвиг',
+    modalAddTitle: 'Архивмӕ ӕрмӕг бафтауын',
+    modalTypeLabel: 'Кӕдӕм бафтауӕм?',
+    modalTypeArt: 'Ныв (Келехсаты Галинӕ / Династи)',
+    modalTypePoem: 'Ӕлборты Хаджи-Умары ӕмдзӕвгӕ',
+    modalTypePhoto: 'Бинонты къам (Иумӕ)',
+    modalSaveBtn: 'Сайтыл бавӕрын'
+  }
 };
 
 const INITIAL_PAINTINGS = [
@@ -380,31 +380,31 @@ export default function App() {
     setAddModalOpen(false);
   };
 
-const navItems = [
-  { id: 'home', label: t.navHome, icon: Icons.Heart },
-  { id: 'galina', label: t.navGalina, icon: Icons.Palette },
-  { id: 'khadzhi', label: t.navKhadzhi, icon: Icons.BookOpen },
-  { id: 'dynasty', label: t.navDynasty || 'Династия', icon: Icons.Award },
-  { id: 'together', label: t.navTogether, icon: Icons.Camera },
-  { id: 'about', label: t.navAbout, icon: Icons.Info },
-];
+  const navItems = [
+    { id: 'home', label: t.navHome, icon: Icons.Heart },
+    { id: 'galina', label: t.navGalina, icon: Icons.Palette },
+    { id: 'khadzhi', label: t.navKhadzhi, icon: Icons.BookOpen },
+    { id: 'dynasty', label: t.navDynasty || 'Династия', icon: Icons.Award },
+    { id: 'together', label: t.navTogether, icon: Icons.Camera },
+    { id: 'about', label: t.navAbout, icon: Icons.Info },
+  ];
 
 
-const handleNavClick = (tabId) => {
-  setActiveTab(tabId);
-  window.location.hash = tabId;
-  setMobileMenuOpen(false);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
+  const handleNavClick = (tabId) => {
+    setActiveTab(tabId);
+    window.location.hash = tabId;
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
 
-  const filteredPaintings = artFilter === 'Все' 
-    ? paintings 
+  const filteredPaintings = artFilter === 'Все'
+    ? paintings
     : paintings.filter(p => p.category === artFilter);
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#2C2825] font-sans flex flex-col">
-      
+
       {/* ШАПКА САЙТА */}
       {/* ШАПКА САЙТА */}
       <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6DFD5]">
@@ -427,11 +427,10 @@ const handleNavClick = (tabId) => {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`whitespace-nowrap px-3.5 py-2 rounded-full text-sm flex items-center gap-1.5 transition ${
-                    isActive
-                      ? 'bg-[#8C3B2B] text-white font-medium shadow-sm'
-                      : 'text-[#5C544D] hover:bg-[#EFECE6]'
-                  }`}
+                  className={`whitespace-nowrap px-3.5 py-2 rounded-full text-sm flex items-center gap-1.5 transition ${isActive
+                    ? 'bg-[#8C3B2B] text-white font-medium shadow-sm'
+                    : 'text-[#5C544D] hover:bg-[#EFECE6]'
+                    }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
                   <span>{item.label}</span>
@@ -486,11 +485,10 @@ const handleNavClick = (tabId) => {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition ${
-                    isActive 
-                      ? 'bg-[#8C3B2B] text-white' 
-                      : 'text-[#4A433D]'
-                  }`}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition ${isActive
+                    ? 'bg-[#8C3B2B] text-white'
+                    : 'text-[#4A433D]'
+                    }`}
                 >
                   <Icon className="w-5 h-5" />
                   {item.label}
@@ -504,11 +502,11 @@ const handleNavClick = (tabId) => {
 
       {/* ОСНОВНОЙ КОНТЕНТ */}
       <main className="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        
-                {/* 1. ГЛАВНАЯ СТРАНИЦА */}
+
+        {/* 1. ГЛАВНАЯ СТРАНИЦА */}
         {activeTab === 'home' && (
           <div className="space-y-12">
-            
+
             {/* Торжественный панорамный баннер */}
             <section className="hero-banner px-6 py-12 sm:px-12 sm:py-20 text-center text-white">
               <div className="max-w-3xl mx-auto space-y-5">
@@ -529,7 +527,7 @@ const handleNavClick = (tabId) => {
                 </p>
 
                 <blockquote className="pt-4 font-serif italic text-base sm:text-xl text-gold">
-                  {lang === 'ru' 
+                  {lang === 'ru'
                     ? '«Пока бьётся сердце в груди — не оборвётся нить родного слова и красок родной земли»'
                     : '«Цалынмæ зæрдæ куса риуы — нæ аскъуыйдзæн мадæлон ныхасы æмæ райгуырæн зæххы ахорæнты цагъд»'}
                 </blockquote>
@@ -538,9 +536,9 @@ const handleNavClick = (tabId) => {
 
             {/* Карточки с портретными медальонами */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-              
+
               {/* Карточка Бабушки */}
-              <div 
+              <div
                 onClick={() => { setArtistFilter('Галина Келехсаева'); handleNavClick('galina'); }}
                 className="museum-card group cursor-pointer rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
               >
@@ -583,16 +581,16 @@ const handleNavClick = (tabId) => {
 
 
               {/* Карточка Дедушки */}
-              <div 
+              <div
                 onClick={() => handleNavClick('khadzhi')}
                 className="museum-card group cursor-pointer rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-center gap-4">
                     <div className="portrait-ring">
-                      <img 
+                      <img
                         src="/images/portraits/khadzhi.jpg"
-                        alt={t.khadzhiName} 
+                        alt={t.khadzhiName}
                       />
                     </div>
                     <div>
@@ -623,7 +621,7 @@ const handleNavClick = (tabId) => {
             </div>
 
             {/* Баннер общей вкладки */}
-            <div 
+            <div
               onClick={() => handleNavClick('together')}
               className="museum-card cursor-pointer rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
             >
@@ -900,17 +898,17 @@ const handleNavClick = (tabId) => {
 
       {/* МОДАЛЬНОЕ ОКНО: ПРОСМОТР КАРТИНЫ */}
       {selectedPainting && (
-        <div 
+        <div
           onClick={() => setSelectedPainting(null)}
           className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
         >
-          <div 
+          <div
             onClick={(e) => e.stopPropagation()}
             className="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl"
           >
             <div className="relative bg-[#1A1817] flex items-center justify-center max-h-[70vh]">
-              <img 
-                src={selectedPainting.image} 
+              <img
+                src={selectedPainting.image}
                 alt={selectedPainting.title}
                 className="max-h-[70vh] w-auto object-contain"
               />
@@ -934,11 +932,11 @@ const handleNavClick = (tabId) => {
 
       {/* МОДАЛЬНОЕ ОКНО: ДОБАВИТЬ КАРТИНУ / СТИХ / ФОТО */}
       {addModalOpen && (
-        <div 
+        <div
           onClick={() => setAddModalOpen(false)}
           className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
         >
-          <div 
+          <div
             onClick={(e) => e.stopPropagation()}
             className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto"
           >
@@ -965,8 +963,8 @@ const handleNavClick = (tabId) => {
                 <label className="block text-xs font-semibold uppercase text-[#7A7167] mb-1">
                   Название
                 </label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
                   placeholder={addType === 'poem' ? 'Например: Глазами сердца' : 'Например: Утро в горах'}
                   value={formTitle}
@@ -979,8 +977,8 @@ const handleNavClick = (tabId) => {
                   <label className="block text-xs font-semibold uppercase text-[#7A7167] mb-1">
                     Год или период
                   </label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     placeholder="Например: 2019"
                     value={formYear}
                     onChange={(e) => setFormYear(e.target.value)}
@@ -1005,8 +1003,8 @@ const handleNavClick = (tabId) => {
                     <label className="block text-xs font-semibold uppercase text-[#7A7167] mb-1">
                       Жанр / Сборник
                     </label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       placeholder="Верлибр / Лирика"
                       value={formExtra}
                       onChange={(e) => setFormExtra(e.target.value)}
@@ -1020,8 +1018,8 @@ const handleNavClick = (tabId) => {
                   <label className="block text-xs font-semibold uppercase text-[#7A7167] mb-1">
                     Выбрать фотографию с устройства
                   </label>
-                  <input 
-                    type="file" 
+                  <input
+                    type="file"
                     accept="image/*"
                     onChange={handleImageUpload}
                   />
@@ -1037,7 +1035,7 @@ const handleNavClick = (tabId) => {
                     <label className="block text-xs font-semibold uppercase text-[#7A7167] mb-1">
                       Текст на осетинском (Иронау)
                     </label>
-                    <textarea 
+                    <textarea
                       rows="4"
                       placeholder="Вставьте строки на осетинском..."
                       value={formTextOs}
@@ -1048,7 +1046,7 @@ const handleNavClick = (tabId) => {
                     <label className="block text-xs font-semibold uppercase text-[#7A7167] mb-1">
                       Текст / перевод на русском
                     </label>
-                    <textarea 
+                    <textarea
                       rows="4"
                       placeholder="Вставьте строки на русском..."
                       value={formTextRu}
@@ -1061,7 +1059,7 @@ const handleNavClick = (tabId) => {
                   <label className="block text-xs font-semibold uppercase text-[#7A7167] mb-1">
                     Описание / История
                   </label>
-                  <textarea 
+                  <textarea
                     rows="3"
                     placeholder="Напишите несколько слов о работе или фотографии..."
                     value={formTextRu}
@@ -1070,8 +1068,8 @@ const handleNavClick = (tabId) => {
                 </div>
               )}
 
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 className="w-full py-3 bg-[#8C3B2B] text-white font-semibold rounded-xl hover:opacity-95 transition"
               >
                 {t.modalSaveBtn}
