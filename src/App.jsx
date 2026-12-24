@@ -317,16 +317,27 @@ export default function App() {
     return saved ? JSON.parse(saved) : INITIAL_PHOTOS;
   });
   // Свайпы и перелистывание фотоархива и картин
-const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
-  const num = i + 1;
-  return {
-    title: lang === 'ru' ? `Семейный архив • Снимок №${num}` : `Бинонты архив • Къам №${num}`,
-    year: 'Архив',
-    technique: lang === 'ru' ? 'Семейный альбом Келехсаевых — Алборты' : 'Келехсаты — Ӕлборты бинонтӕ',
-    image: `/images/family/photo(${num}).jpg`,
-    description: ''
-  };
-});
+  // Автоматически находим все фото в public/images/family/ и сортируем по номеру
+  const familyModules = import.meta.glob('/public/images/family/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}');
+  const familyImagePaths = Object.keys(familyModules)
+    .map((path) => path.replace('/public', ''))
+    .sort((a, b) => {
+      const numA = parseInt(a.match(/\d+/)?.[0] || '0', 10);
+      const numB = parseInt(b.match(/\d+/)?.[0] || '0', 10);
+      return numA - numB;
+    });
+
+  const familyArchiveList = familyImagePaths.map((imgPath, i) => {
+    const num = i + 1;
+    return {
+      title: lang === 'ru' ? `Семейный архив • Снимок №${num}` : `Бинонты архив • Къам №${num}`,
+      year: 'Архив',
+      technique: lang === 'ru' ? 'Семейный альбом Келехсаевых — Алборты' : 'Келехсаты — Ӕлборты бинонтӕ',
+      image: imgPath,
+      description: ''
+    };
+  });
+
 
   const isFamilyPhoto = selectedPainting?.image?.includes('/images/family/');
   const activeLightboxList = isFamilyPhoto ? familyArchiveList : paintings;
@@ -664,7 +675,7 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
           <div className="space-y-12">
 
             {/* Торжественный панорамный баннер */}
-            <section className="hero-banner px-6 py-12 sm:px-12 sm:py-20 text-center text-white">
+            <section className="hero-banner px-6 py-12 sm:px-12 sm:py-16 text-center text-white">
               <div className="max-w-3xl mx-auto space-y-5">
                 <p className="text-xs sm:text-sm uppercase tracking-[0.25em] text-gold font-semibold">
                   {t.heroBadge}
@@ -672,6 +683,40 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
 
                 <div className="gold-divider">
                   <span className="text-gold text-sm">❖</span>
+                </div>
+
+                {/* Совместный архивный портрет в золотой музейной раме */}
+                <div className="flex justify-center" style={{ margin: '0.5rem auto 1rem' }}>
+                  <div
+                    style={{
+                      width: '210px',
+                      height: '155px',
+                      padding: '4px',
+                      borderRadius: '16px',
+                      background: 'linear-gradient(135deg, #E8C078 0%, #C4944C 50%, #8C3B2B 100%)',
+                      boxShadow: '0 14px 34px rgba(0, 0, 0, 0.48)'
+                    }}
+                  >
+                    <img
+                      src="/images/portraits/together.jpg"
+                      onError={(e) => {
+                        if (!e.currentTarget.dataset.triedPng) {
+                          e.currentTarget.dataset.triedPng = 'true';
+                          e.currentTarget.src = '/images/portraits/together.png';
+                        }
+                      }}
+                      alt={lang === 'ru' ? 'Галина Келехсаева и Хаджи-Умар Алборты' : 'Келехсаты Галинӕ ӕмӕ Ӕлборты Хадзы-Умар'}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center 25%',
+                        borderRadius: '12px',
+                        border: '2px solid #241C18',
+                        display: 'block'
+                      }}
+                    />
+                  </div>
                 </div>
 
                 <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
@@ -689,6 +734,7 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
                 </blockquote>
               </div>
             </section>
+
 
             {/* Карточки с портретными медальонами */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
@@ -951,14 +997,14 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
               </div>
             </div>
 
-            {/* Большой семейный фотоархив (64 снимка) */}
+            {/* Большой семейный фотоархив (автоматический подсчёт) */}
             <div className="space-y-4 pt-2">
               <div className="flex items-center justify-between">
                 <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">
                   {lang === 'ru' ? 'Большой фотоархив семьи' : 'Бинонты стыр къамты архив'}
                 </h2>
                 <span className="text-xs px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E6DFD5] text-[#7A7167]">
-                  64 {lang === 'ru' ? 'снимка' : 'къамы'}
+                  {familyArchiveList.length} {lang === 'ru' ? 'снимков' : 'къамы'}
                 </span>
               </div>
 
@@ -969,41 +1015,31 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
                   gap: '16px'
                 }}
               >
-                {Array.from({ length: 64 }, (_, i) => i + 1).map((num) => {
-                  const imgSrc = `/images/family/photo(${num}).jpg`;
-                  return (
-                    <div
-                      key={num}
-                      onClick={() =>
-                        setSelectedPainting({
-                          title: lang === 'ru' ? `Семейный архив • Снимок №${num}` : `Бинонты архив • Къам №${num}`,
-                          year: 'Архив',
-                          technique: lang === 'ru' ? 'Семейный альбом Келехсаевых — Алборты' : 'Келехсаты — Ӕлборты бинонтӕ',
-                          image: imgSrc,
-                          description: ''
-                        })
-                      }
-                      style={{
-                        aspectRatio: '4 / 3',
-                        borderRadius: '14px',
-                        overflow: 'hidden',
-                        backgroundColor: '#EFECE6',
-                        cursor: 'pointer'
-                      }}
-                      className="museum-card group"
-                    >
-                      <img
-                        src={imgSrc}
-                        alt={`Семейный архив ${num}`}
-                        loading="lazy"
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                        className="group-hover:scale-105 transition duration-500"
-                      />
-                    </div>
-                  );
-                })}
+                {familyArchiveList.map((item, i) => (
+                  <div
+                    key={item.image}
+                    onClick={() => setSelectedPainting(item)}
+                    style={{
+                      aspectRatio: '4 / 3',
+                      borderRadius: '14px',
+                      overflow: 'hidden',
+                      backgroundColor: '#EFECE6',
+                      cursor: 'pointer'
+                    }}
+                    className="museum-card group"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      className="group-hover:scale-105 transition duration-500"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
+
           </div>
         )}
 
