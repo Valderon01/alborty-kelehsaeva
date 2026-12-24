@@ -328,24 +328,26 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
   };
 });
 
-const allLightboxItems = [...paintings, ...familyArchiveList];
-const currentLightboxIndex = selectedPainting
-  ? allLightboxItems.findIndex((item) => item.image === selectedPainting.image)
-  : -1;
+  const isFamilyPhoto = selectedPainting?.image?.includes('/images/family/');
+  const activeLightboxList = isFamilyPhoto ? familyArchiveList : paintings;
+  const currentLightboxIndex = selectedPainting
+    ? activeLightboxList.findIndex((item) => item.image === selectedPainting.image)
+    : -1;
 
-const showPrevItem = (e) => {
-  if (e) e.stopPropagation();
-  if (currentLightboxIndex === -1) return;
-  const prevIndex = (currentLightboxIndex - 1 + allLightboxItems.length) % allLightboxItems.length;
-  setSelectedPainting(allLightboxItems[prevIndex]);
-};
+  const showPrevItem = (e) => {
+    if (e) e.stopPropagation();
+    if (currentLightboxIndex === -1) return;
+    const prevIndex = (currentLightboxIndex - 1 + activeLightboxList.length) % activeLightboxList.length;
+    setSelectedPainting(activeLightboxList[prevIndex]);
+  };
 
-const showNextItem = (e) => {
-  if (e) e.stopPropagation();
-  if (currentLightboxIndex === -1) return;
-  const nextIndex = (currentLightboxIndex + 1) % allLightboxItems.length;
-  setSelectedPainting(allLightboxItems[nextIndex]);
-};
+  const showNextItem = (e) => {
+    if (e) e.stopPropagation();
+    if (currentLightboxIndex === -1) return;
+    const nextIndex = (currentLightboxIndex + 1) % activeLightboxList.length;
+    setSelectedPainting(activeLightboxList[nextIndex]);
+  };
+
   useEffect(() => {
     if (!selectedPainting) return;
     const handleKeyDown = (e) => {
@@ -1034,7 +1036,7 @@ const showNextItem = (e) => {
                 </div>
                 {currentLightboxIndex !== -1 && (
                   <span className="text-xs text-[#7A7167] whitespace-nowrap pt-1">
-                    {currentLightboxIndex + 1} / {allLightboxItems.length}
+                    {currentLightboxIndex + 1} / {activeLightboxList.length}
                   </span>
                 )}
               </div>
