@@ -286,6 +286,14 @@ export default function App() {
   }, [activeTab]);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [isAdmin, setIsAdmin] = useState(() => {
+    if (window.location.hash === '#admin') {
+      localStorage.setItem('heritage_is_admin', 'true');
+      return true;
+    }
+    return localStorage.getItem('heritage_is_admin') === 'true';
+  });
+
   const [selectedPainting, setSelectedPainting] = useState(null);
   const [poemLang, setPoemLang] = useState('ru');
   const [artFilter, setArtFilter] = useState('Все');
@@ -406,7 +414,6 @@ export default function App() {
     <div className="min-h-screen bg-[#FAF8F5] text-[#2C2825] font-sans flex flex-col">
 
       {/* ШАПКА САЙТА */}
-      {/* ШАПКА САЙТА */}
       <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6DFD5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
           <button onClick={() => handleNavClick('home')} className="whitespace-nowrap text-left group shrink-0">
@@ -439,7 +446,7 @@ export default function App() {
             })}
           </nav>
 
-          {/* Кнопки справа: Язык + Добавить + Бургер */}
+          {/* Кнопки справа: Язык + Добавить (только для админа) + Бургер */}
           <div className="flex items-center gap-2 shrink-0">
             {/* Переключатель языка сайта */}
             <button
@@ -455,14 +462,16 @@ export default function App() {
               <span>{lang === 'ru' ? 'Иронау' : 'Русский'}</span>
             </button>
 
-            {/* Кнопка "+ Добавить" */}
-            <button
-              onClick={() => setAddModalOpen(true)}
-              className="whitespace-nowrap flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#2C2825] text-white text-xs sm:text-sm font-medium hover:bg-[#8C3B2B] transition"
-            >
-              <Icons.Plus className="w-4 h-4" />
-              <span className="hidden sm:inline">{t.addBtn.replace('+ ', '')}</span>
-            </button>
+            {/* Кнопка "+ Добавить" (видна только админу) */}
+            {isAdmin && (
+              <button
+                onClick={() => setAddModalOpen(true)}
+                className="whitespace-nowrap flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#2C2825] text-white text-xs sm:text-sm font-medium hover:bg-[#8C3B2B] transition"
+              >
+                <Icons.Plus className="w-4 h-4" />
+                <span className="hidden sm:inline">{t.addBtn.replace('+ ', '')}</span>
+              </button>
+            )}
 
             {/* Кнопка мобильного меню */}
             <button
@@ -498,6 +507,7 @@ export default function App() {
           </div>
         )}
       </header>
+
 
 
       {/* ОСНОВНОЙ КОНТЕНТ */}
@@ -904,31 +914,74 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl"
+            onTouchStart={(e) => setTouchStartX(e.changedTouches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (touchStartX === null) return;
+              const diffX = touchStartX - e.changedTouches[0].clientX;
+              if (diffX > 45) showNextItem();
+              else if (diffX < -45) showPrevItem();
+              setTouchStartX(null);
+            }}
+            className="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl select-none"
+            style={{ touchAction: 'pan-y' }}
           >
             <div className="relative bg-[#1A1817] flex items-center justify-center max-h-[70vh]">
               <img
                 src={selectedPainting.image}
                 alt={selectedPainting.title}
+                draggable="false"
                 className="max-h-[70vh] w-auto object-contain"
               />
+
+              {/* Кнопка "Назад" */}
+              {currentLightboxIndex !== -1 && (
+                <button
+                  onClick={showPrevItem}
+                  aria-label="Предыдущее фото"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white p-2.5 rounded-full transition"
+                >
+                  <Icons.ChevronLeft className="w-6 h-6" />
+                </button>
+              )}
+
+              {/* Кнопка "Вперёд" */}
+              {currentLightboxIndex !== -1 && (
+                <button
+                  onClick={showNextItem}
+                  aria-label="Следующее фото"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white p-2.5 rounded-full transition"
+                >
+                  <Icons.ChevronRight className="w-6 h-6" />
+                </button>
+              )}
+
+              {/* Кнопка закрытия */}
               <button
                 onClick={() => setSelectedPainting(null)}
-                className="absolute top-4 right-4 bg-black/60 text-white p-2 rounded-full"
+                className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition"
               >
                 <Icons.X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-5 sm:p-6">
-              <h3 className="font-serif text-2xl font-bold text-[#1F1C1A]">{selectedPainting.title}</h3>
-              <p className="text-sm text-[#8C3B2B] mt-0.5">{selectedPainting.technique} • {selectedPainting.year}</p>
-              {selectedPainting.description && (
-                <p className="text-sm text-[#5C544D] mt-2">{selectedPainting.description}</p>
+
+            <div className="p-5 sm:p-6 flex items-start justify-between gap-4">
+              <div>
+                <h3 className="font-serif text-2xl font-bold text-[#1F1C1A]">{selectedPainting.title}</h3>
+                <p className="text-sm text-[#8C3B2B] mt-0.5">{selectedPainting.technique} • {selectedPainting.year}</p>
+                {selectedPainting.description && (
+                  <p className="text-sm text-[#5C544D] mt-2">{selectedPainting.description}</p>
+                )}
+              </div>
+              {currentLightboxIndex !== -1 && (
+                <span className="text-xs text-[#7A7167] whitespace-nowrap pt-1">
+                  {currentLightboxIndex + 1} / {allLightboxItems.length}
+                </span>
               )}
             </div>
           </div>
         </div>
       )}
+
 
       {/* МОДАЛЬНОЕ ОКНО: ДОБАВИТЬ КАРТИНУ / СТИХ / ФОТО */}
       {addModalOpen && (
