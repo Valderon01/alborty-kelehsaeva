@@ -979,69 +979,71 @@ const showNextItem = (e) => {
                 style={{ position: 'relative', zIndex: 1 }}
               />
 
-              {/* Кнопка "Назад" слева */}
+              {/* Кнопка "Назад" слева (только для ПК) */}
               {currentLightboxIndex !== -1 && (
                 <button
                   type="button"
                   onClick={showPrevItem}
                   aria-label="Предыдущее фото"
+                  className="hidden md:flex items-center justify-center transition-all duration-200 hover:scale-105 hover:bg-[#8C3B2B] hover:border-[#C5A059]"
                   style={{
                     position: 'absolute',
-                    left: '16px',
+                    left: '20px',
                     top: '50%',
                     transform: 'translateY(-50%)',
                     zIndex: 50,
-                    width: '48px',
-                    height: '48px',
+                    width: '44px',
+                    height: '44px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(20, 18, 17, 0.85)',
-                    border: '2px solid rgba(255, 255, 255, 0.85)',
-                    color: '#FFFFFF',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    backgroundColor: 'rgba(31, 28, 26, 0.55)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(230, 223, 213, 0.35)',
+                    color: '#FAF8F5',
                     cursor: 'pointer',
-                    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.5)',
+                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
                     padding: 0
                   }}
                 >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '2px' }}>
                     <polyline points="15 18 9 12 15 6" />
                   </svg>
                 </button>
               )}
 
-              {/* Кнопка "Вперёд" справа */}
+              {/* Кнопка "Вперёд" справа (только для ПК) */}
               {currentLightboxIndex !== -1 && (
                 <button
                   type="button"
                   onClick={showNextItem}
                   aria-label="Следующее фото"
+                  className="hidden md:flex items-center justify-center transition-all duration-200 hover:scale-105 hover:bg-[#8C3B2B] hover:border-[#C5A059]"
                   style={{
                     position: 'absolute',
-                    right: '16px',
+                    right: '20px',
                     top: '50%',
                     transform: 'translateY(-50%)',
                     zIndex: 50,
-                    width: '48px',
-                    height: '48px',
+                    width: '44px',
+                    height: '44px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(20, 18, 17, 0.85)',
-                    border: '2px solid rgba(255, 255, 255, 0.85)',
-                    color: '#FFFFFF',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    backgroundColor: 'rgba(31, 28, 26, 0.55)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(230, 223, 213, 0.35)',
+                    color: '#FAF8F5',
                     cursor: 'pointer',
-                    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.5)',
+                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
                     padding: 0
                   }}
                 >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '2px' }}>
                     <polyline points="9 18 15 12 9 6" />
                   </svg>
                 </button>
               )}
+
+
 
               {/* Кнопка закрытия */}
               <button
