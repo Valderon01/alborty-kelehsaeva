@@ -2,9 +2,19 @@ import React, { useState } from 'react';
 import { KHADZHI_ARCHIVE } from '../data/khadzhiArchive';
 import BookReaderModal from './BookReaderModal';
 
-export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, onOpenAddModal, Icons }) {
+export default function KhadzhiSection({
+  t,
+  lang,
+  poems,
+  poemLang,
+  setPoemLang,
+  onOpenAddModal,
+  isAdmin,
+  Icons
+}) {
   const [subTab, setSubTab] = useState('bio');
   const [readingBook, setReadingBook] = useState(null);
+  const [selectedInfoItem, setSelectedInfoItem] = useState(null);
 
   const subTabs = [
     { id: 'bio', label: lang === 'ru' ? 'Биография и воспоминания' : 'Биографи ӕмӕ мысинӕгтӕ' },
@@ -28,7 +38,7 @@ export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, 
           </span>
         </div>
 
-               {/* Вертикальный портрет в золотой оправе + Заголовок */}
+        {/* Вертикальный портрет в золотой оправе + Заголовок */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
           <div
             style={{
@@ -64,7 +74,6 @@ export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, 
           </div>
         </div>
 
-
         <div className="flex flex-wrap gap-2 pt-2 border-t border-[#E6DFD5]">
           {subTabs.map((tab) => (
             <button
@@ -91,6 +100,11 @@ export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, 
             <p>{t.khadzhiBio1}</p>
             <p>{t.khadzhiBio2}</p>
             <p>{t.khadzhiBio3}</p>
+            <p>
+              {lang === 'ru'
+                ? 'Свой путь к знаниям будущий учёный начал в начальной школе родного села Сарабук, продолжил обучение в восьмилетней школе села Уанат, а затем окончил Цхинвальское педагогическое училище (1959) и филологический факультет ЮОГПИ (1964). Первое стихотворение опубликовал в журнале «Фидиуæг» в 1955 году — в семнадцатилетнем возрасте. В 1986 году после аспирантуры Тбилисского государственного университета защитил кандидатскую диссертацию, преподавал в СОГУ и ЮОГУ, заведовал отделом осетинской литературы ЮОНИИ им. З. Ванеева. Его поэтика, в частности философский цикл «Глазами сердца» («Зæрдæйы цæстытæй»), утвердила свободный стих (верлибр) в осетинской литературе.'
+                : 'Йӕ ахуыры фӕндаг райдыдта йӕ райгуырӕн хъӕу Сарабучы райдиан скъолайы, уый фӕстӕ ахуыр кодта Уанаты астӕуккаг скъолайы, каст фӕцис Цхинвалы педагогон училище (1959) ӕмӕ Хуссар Ирыстоны паддзахадон педагогон институты филологон факультет (1964). Йӕ фыццаг ӕмдзӕвгӕ мыхуыры рацыд журнал «Фидиуӕджы» 1955 азы, 17-аздзыдӕй. 1986 азы Тбилисы паддзахадон университеты аспирантурӕйы фӕстӕ бахъахъхъӕдта кандидатон диссертаци, куыста ЦИПУ-йы ӕмӕ ХИПУ-йы, разамынд лӕвӕрдта Ванеты Захары номыл зонад-иртасӕн институты ирон литературӕйы хайадӕн.'}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -110,7 +124,7 @@ export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, 
             <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">
               {lang === 'ru' ? 'Страницы памяти и воспоминания современников' : 'Мысинӕгтӕ ӕмӕ историон цаутӕ'}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {KHADZHI_ARCHIVE.memories.map((mem, idx) => (
                 <div key={idx} className="museum-card rounded-2xl p-6 space-y-3 flex flex-col justify-between">
                   <div className="space-y-2">
@@ -130,12 +144,14 @@ export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <h2 className="font-serif text-2xl font-bold text-[#1F1C1A]">{t.poemsTitle}</h2>
-              <button
-                onClick={onOpenAddModal}
-                className="px-3.5 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full"
-              >
-                {t.addBtn}
-              </button>
+              {isAdmin && (
+                <button
+                  onClick={onOpenAddModal}
+                  className="px-3.5 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full"
+                >
+                  {t.addBtn}
+                </button>
+              )}
             </div>
             <div className="inline-flex rounded-full bg-white p-1 border border-[#E6DFD5]">
               <button
@@ -190,14 +206,21 @@ export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, 
                     <p className="font-semibold text-[#1F1C1A]">{b.titleOs}</p>
                     <p className="text-[#5C544D]">{b.titleRu}</p>
                   </div>
-                  {b.pdfUrl && (
+                  {b.pdfUrl ? (
                     <button
                       onClick={() => setReadingBook(b)}
                       className="px-3 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full shrink-0 hover:opacity-90 transition"
                     >
                       {lang === 'ru' ? 'Читать 📖' : 'Кӕсын 📖'}
                     </button>
-                  )}
+                  ) : b.content ? (
+                    <button
+                      onClick={() => setSelectedInfoItem(b)}
+                      className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full shrink-0 hover:bg-[#EBF0F5] transition"
+                    >
+                      {lang === 'ru' ? 'О книге' : 'Уый тыххӕй'}
+                    </button>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -209,10 +232,27 @@ export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, 
             </h3>
             <ul className="space-y-3 text-sm">
               {KHADZHI_ARCHIVE.books.notablePoems.map((p, i) => (
-                <li key={i} className="pb-2 border-b border-[#F0ECE6]">
-                  <span className="text-xs font-medium text-[#7A7167]">{p.type}</span>
-                  <p className="font-semibold text-[#1F1C1A]">{p.titleOs}</p>
-                  <p className="text-[#5C544D]">{p.titleRu}</p>
+                <li key={i} className="pb-3 border-b border-[#F0ECE6] flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-xs font-medium text-[#7A7167]">{p.type}</span>
+                    <p className="font-semibold text-[#1F1C1A]">{p.titleOs}</p>
+                    <p className="text-[#5C544D]">{p.titleRu}</p>
+                  </div>
+                  {p.pdfUrl ? (
+                    <button
+                      onClick={() => setReadingBook(p)}
+                      className="px-3 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full shrink-0 hover:opacity-90 transition"
+                    >
+                      {lang === 'ru' ? 'Читать 📖' : 'Кӕсын 📖'}
+                    </button>
+                  ) : p.content ? (
+                    <button
+                      onClick={() => setSelectedInfoItem(p)}
+                      className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full shrink-0 hover:bg-[#EBF0F5] transition"
+                    >
+                      {lang === 'ru' ? 'Подробнее' : 'Лӕмбынӕг'}
+                    </button>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -224,10 +264,20 @@ export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, 
             </h3>
             <ul className="space-y-3 text-sm">
               {KHADZHI_ARCHIVE.books.science.map((s, i) => (
-                <li key={i} className="pb-2 border-b border-[#F0ECE6]">
-                  <span className="text-xs font-bold text-[#2B547E]">{s.year}</span>
-                  <p className="font-semibold text-[#1F1C1A]">{s.titleOs}</p>
-                  <p className="text-[#5C544D]">{s.titleRu}</p>
+                <li key={i} className="pb-3 border-b border-[#F0ECE6] flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-xs font-bold text-[#2B547E]">{s.year}</span>
+                    <p className="font-semibold text-[#1F1C1A]">{s.titleOs}</p>
+                    <p className="text-[#5C544D]">{s.titleRu}</p>
+                  </div>
+                  {s.content && (
+                    <button
+                      onClick={() => setSelectedInfoItem(s)}
+                      className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full shrink-0 hover:bg-[#EBF0F5] transition"
+                    >
+                      {lang === 'ru' ? 'Подробнее' : 'Лӕмбынӕг'}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
@@ -258,6 +308,42 @@ export default function KhadzhiSection({ t, lang, poems, poemLang, setPoemLang, 
               </span>
             </a>
           ))}
+        </div>
+      )}
+
+      {/* Окно просмотра аннотации книги или научного труда */}
+      {selectedInfoItem && (
+        <div
+          onClick={() => setSelectedInfoItem(null)}
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-4 shadow-2xl"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#2B547E]">
+                  {selectedInfoItem.year || selectedInfoItem.type}
+                </span>
+                <h3 className="font-serif text-2xl font-bold text-[#1F1C1A] mt-1">
+                  {selectedInfoItem.titleOs}
+                </h3>
+                <p className="text-sm text-[#8C3B2B] font-medium">
+                  {selectedInfoItem.titleRu}
+                </p>
+              </div>
+              <button
+                onClick={() => setSelectedInfoItem(null)}
+                className="p-2 rounded-full bg-[#FAF8F5] text-[#5C544D] hover:bg-[#EFECE6]"
+              >
+                <Icons.X className="w-5 h-5" />
+              </button>
+            </div>
+            <p className="text-sm sm:text-base text-[#4A433D] leading-relaxed whitespace-pre-wrap pt-2 border-t border-[#E6DFD5]">
+              {selectedInfoItem.content}
+            </p>
+          </div>
         </div>
       )}
 

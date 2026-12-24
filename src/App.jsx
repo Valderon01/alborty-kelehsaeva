@@ -918,12 +918,14 @@ export default function App() {
                   {t.togetherDesc}
                 </p>
               </div>
-              <button
-                onClick={() => { setAddType('photo'); setAddModalOpen(true); }}
-                className="px-4 py-2 bg-[#2C2825] text-white text-sm font-medium rounded-full hover:opacity-90 transition"
-              >
-                {t.addBtn}
-              </button>
+              {isAdmin && (
+                <button
+                  onClick={() => { setAddType('photo'); setAddModalOpen(true); }}
+                  className="px-4 py-2 bg-[#2C2825] text-white text-sm font-medium rounded-full hover:opacity-90 transition"
+                >
+                  {t.addBtn}
+                </button>
+              )}
             </div>
 
             {/* Хроника династии (Таймлайн) */}
@@ -1042,6 +1044,7 @@ export default function App() {
 
           </div>
         )}
+
 
         {/* 5. ВКЛАДКА «О НАС» */}
         {activeTab === 'about' && (
