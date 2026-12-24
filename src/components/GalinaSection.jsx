@@ -11,7 +11,14 @@ export default function GalinaSection({
   isAdmin,
   Icons
 }) {
-  const [subTab, setSubTab] = useState('bio'); // 'bio' | 'gallery' | 'exhibitions'
+const [subTab, setSubTab] = useState(() => {
+  return localStorage.getItem('heritage_galina_subtab') || 'bio';
+});
+
+useEffect(() => {
+  localStorage.setItem('heritage_galina_subtab', subTab);
+}, [subTab]);
+
 
   const subTabs = [
     { id: 'bio', label: lang === 'ru' ? 'Биография и педагогика' : 'Биографи ӕмӕ педагогикӕ' },

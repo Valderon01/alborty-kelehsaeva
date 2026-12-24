@@ -12,7 +12,14 @@ export default function KhadzhiSection({
   isAdmin,
   Icons
 }) {
-  const [subTab, setSubTab] = useState('bio');
+const [subTab, setSubTab] = useState(() => {
+  return localStorage.getItem('heritage_khadzhi_subtab') || 'bio';
+});
+
+useEffect(() => {
+  localStorage.setItem('heritage_khadzhi_subtab', subTab);
+}, [subTab]);
+
   const [readingBook, setReadingBook] = useState(null);
   const [selectedInfoItem, setSelectedInfoItem] = useState(null);
 
