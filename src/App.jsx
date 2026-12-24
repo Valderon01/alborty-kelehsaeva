@@ -457,7 +457,6 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
 
   return (
     <div className="min-h-screen text-[#2C2825] font-sans flex flex-col">
-
       {/* ШАПКА САЙТА */}
       <header
         className="sticky top-0 z-40 border-b transition"
@@ -480,51 +479,40 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
           }}
         />
 
-        {/* Деликатный фон: силуэты гор и деревьев Южной Осетии по краям шапки */}
+        {/* Тонкий музейный орнамент по краям шапки (в стиле багетной рамы и книжной виньетки) */}
         <div
           aria-hidden="true"
+          className="hidden lg:block"
           style={{
             position: 'absolute',
             inset: 0,
             pointerEvents: 'none',
             overflow: 'hidden',
-            opacity: 0.12,
+            opacity: 0.28,
             zIndex: 0
           }}
         >
           <svg
-            viewBox="0 0 1440 90"
-            preserveAspectRatio="xMidYMax slice"
+            viewBox="0 0 1440 80"
+            preserveAspectRatio="xMidYMid slice"
             style={{ width: '100%', height: '100%', display: 'block' }}
           >
-            {/* Мягкий силуэт дальних гор */}
-            <path
-              d="M0,90 L0,52 L110,22 L230,58 L350,18 L480,65 L620,45 L780,68 L940,26 L1090,62 L1230,16 L1360,50 L1440,32 L1440,90 Z"
-              fill="#6E5D4F"
-            />
-            {/* Группа деревьев слева */}
-            <g fill="#4A5D3F">
-              <polygon points="45,90 62,34 79,90" />
-              <polygon points="49,68 62,24 75,68" />
-              <polygon points="82,90 96,46 110,90" />
-              <polygon points="118,90 138,28 158,90" />
-              <polygon points="123,64 138,18 153,64" />
-              <polygon points="164,90 178,50 192,90" />
-              <circle cx="222" cy="64" r="18" />
-              <circle cx="238" cy="68" r="14" />
-              <rect x="220" y="74" width="4" height="16" />
+            {/* Левый орнаментальный узор */}
+            <g stroke="#B8863B" fill="none" strokeWidth="1">
+              <line x1="24" y1="40" x2="145" y2="40" strokeDasharray="2 3" />
+              <polygon points="155,40 163,32 171,40 163,48" fill="rgba(196,148,76,0.18)" />
+              <polygon points="177,40 182,35 187,40 182,45" />
+              <circle cx="163" cy="40" r="1.5" fill="#8C3B2B" stroke="none" />
+              <path d="M24,20 L44,20 M24,60 L44,60" strokeOpacity="0.6" />
             </g>
-            {/* Группа деревьев справа */}
-            <g fill="#4A5D3F">
-              <circle cx="1210" cy="66" r="16" />
-              <circle cx="1226" cy="62" r="19" />
-              <rect x="1222" y="74" width="4" height="16" />
-              <polygon points="1265,90 1283,30 1301,90" />
-              <polygon points="1270,66 1283,20 1296,66" />
-              <polygon points="1310,90 1324,48 1338,90" />
-              <polygon points="1348,90 1368,26 1388,90" />
-              <polygon points="1353,64 1368,16 1383,64" />
-              <polygon points="1395,90 1409,46 1423,90" />
+
+            {/* Правый орнаментальный узор */}
+            <g stroke="#B8863B" fill="none" strokeWidth="1">
+              <line x1="1295" y1="40" x2="1416" y2="40" strokeDasharray="2 3" />
+              <polygon points="1269,40 1277,32 1285,40 1277,48" fill="rgba(196,148,76,0.18)" />
+              <polygon points="1253,40 1258,35 1263,40 1258,45" />
+              <circle cx="1277" cy="40" r="1.5" fill="#8C3B2B" stroke="none" />
+              <path d="M1396,20 L1416,20 M1396,60 L1416,60" strokeOpacity="0.6" />
             </g>
           </svg>
         </div>
@@ -665,6 +653,7 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
           </div>
         )}
       </header>
+
 
 
       {/* ОСНОВНОЙ КОНТЕНТ */}
