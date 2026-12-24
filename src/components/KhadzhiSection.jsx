@@ -66,7 +66,7 @@ export default function KhadzhiSection({
           </div>
           <div>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1C1A] leading-tight">
-              {lang === 'ru' ? 'Алборты Хаджи-Умар (Хаджи-Мурат) Нестерович' : 'Ӕлборты Несторы фырт Хаджи-Умар'}
+              {lang === 'ru' ? 'Алборты Хаджи-Умар (Хаджи-Мурат) Нестерович' : 'Ӕлборты Несторы фырт Хадзы-Умар'}
             </h1>
             <p className="text-sm text-[#7A7167] mt-1.5">
               {lang === 'ru' ? 'осет. Ӕлборты Хадзы-Умар' : 'Профессор, поэт, литературӕиртасӕг'}
