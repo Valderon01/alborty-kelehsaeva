@@ -84,7 +84,7 @@ export default function GalinaSection({
           </div>
           <div>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1C1A] leading-tight">
-              {lang === 'ru' ? 'Келехсаева Ганина (Ганина) Кимичовна' : 'Челехсаты Кимичы чызг Ганинӕ'}
+              {lang === 'ru' ? 'Келехсаева Ганина Кимичовна' : 'Челехсаты Кимичы чызг Ганинӕ'}
             </h1>
             <p className="text-sm text-[#7A7167] mt-1.5">
               {lang === 'ru'
