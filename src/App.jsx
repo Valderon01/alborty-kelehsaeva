@@ -316,6 +316,37 @@ export default function App() {
     const saved = localStorage.getItem('family_photos');
     return saved ? JSON.parse(saved) : INITIAL_PHOTOS;
   });
+  // Свайпы и перелистывание фотоархива и картин
+const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
+  const num = i + 1;
+  return {
+    title: lang === 'ru' ? `Семейный архив • Снимок №${num}` : `Бинонты архив • Къам №${num}`,
+    year: 'Архив',
+    technique: lang === 'ru' ? 'Семейный альбом Келехсаевых — Алборты' : 'Келехсаты — Ӕлборты бинонтӕ',
+    image: `/images/family/photo(${num}).jpg`,
+    description: ''
+  };
+});
+
+const allLightboxItems = [...paintings, ...familyArchiveList];
+const currentLightboxIndex = selectedPainting
+  ? allLightboxItems.findIndex((item) => item.image === selectedPainting.image)
+  : -1;
+
+const showPrevItem = (e) => {
+  if (e) e.stopPropagation();
+  if (currentLightboxIndex === -1) return;
+  const prevIndex = (currentLightboxIndex - 1 + allLightboxItems.length) % allLightboxItems.length;
+  setSelectedPainting(allLightboxItems[prevIndex]);
+};
+
+const showNextItem = (e) => {
+  if (e) e.stopPropagation();
+  if (currentLightboxIndex === -1) return;
+  const nextIndex = (currentLightboxIndex + 1) % allLightboxItems.length;
+  setSelectedPainting(allLightboxItems[nextIndex]);
+};
+
 
   useEffect(() => { localStorage.setItem('family_paintings', JSON.stringify(paintings)); }, [paintings]);
   useEffect(() => { localStorage.setItem('family_poems', JSON.stringify(poems)); }, [poems]);
@@ -941,7 +972,7 @@ export default function App() {
                   aria-label="Предыдущее фото"
                   className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white p-2.5 rounded-full transition"
                 >
-                  <Icons.ChevronLeft className="w-6 h-6" />
+                  <span className="text-2xl leading-none px-1">‹</span>
                 </button>
               )}
 
@@ -952,7 +983,7 @@ export default function App() {
                   aria-label="Следующее фото"
                   className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white p-2.5 rounded-full transition"
                 >
-                  <Icons.ChevronRight className="w-6 h-6" />
+                  <span className="text-2xl leading-none px-1">›</span>
                 </button>
               )}
 
