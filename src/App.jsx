@@ -456,22 +456,69 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
     : paintings.filter(p => p.category === artFilter);
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#2C2825] font-sans flex flex-col">
+    <div className="min-h-screen text-[#2C2825] font-sans flex flex-col">
 
       {/* ШАПКА САЙТА */}
-      <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6DFD5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-          <button onClick={() => handleNavClick('home')} className="whitespace-nowrap text-left group shrink-0">
-            <span className="block font-serif text-lg sm:text-xl font-semibold tracking-wide text-[#1F1C1A]">
-              {t.brandTitle}
-            </span>
-            <span className="block text-xs text-[#7A7167]">
-              {t.brandSub}
-            </span>
+      <header
+        className="sticky top-0 z-40 border-b transition"
+        style={{
+          backgroundColor: 'rgba(247, 243, 236, 0.88)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          borderBottom: '1px solid rgba(196, 148, 76, 0.35)',
+          boxShadow: '0 4px 20px rgba(44, 40, 37, 0.06)'
+        }}
+      >
+        {/* Тонкая золотисто-терракотовая нить по самому верху */}
+        <div
+          style={{
+            height: '3px',
+            background: 'linear-gradient(90deg, transparent 0%, #C4944C 25%, #8C3B2B 50%, #C4944C 75%, transparent 100%)',
+            opacity: 0.85
+          }}
+        />
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+          {/* Логотип и вензель */}
+          <button
+            onClick={() => handleNavClick('home')}
+            className="whitespace-nowrap text-left group shrink-0 flex items-center gap-3"
+          >
+            <div
+              className="hidden md:flex items-center justify-center shrink-0"
+              style={{
+                width: '38px',
+                height: '38px',
+                borderRadius: '50%',
+                border: '1px solid rgba(196, 148, 76, 0.75)',
+                background: 'radial-gradient(circle, #FFFDF9 0%, #EFE6D5 100%)',
+                color: '#8C3B2B',
+                fontFamily: "'Cormorant Garamond', Georgia, serif",
+                fontSize: '15px',
+                fontWeight: 700,
+                boxShadow: '0 2px 8px rgba(140, 59, 43, 0.12)'
+              }}
+            >
+              К·А
+            </div>
+            <div>
+              <span className="block font-serif text-lg sm:text-xl font-bold tracking-wide text-[#1F1C1A]">
+                {t.brandTitle}
+              </span>
+              <span className="block text-xs text-[#7A7167]">
+                {t.brandSub}
+              </span>
+            </div>
           </button>
 
-          {/* Десктопное меню */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Десктопное меню в единой музейной капсуле */}
+          <nav
+            className="hidden md:flex items-center gap-1.5 p-1 rounded-full"
+            style={{
+              backgroundColor: 'rgba(239, 230, 213, 0.65)',
+              border: '1px solid rgba(196, 148, 76, 0.3)'
+            }}
+          >
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -479,10 +526,16 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`whitespace-nowrap px-3.5 py-2 rounded-full text-sm flex items-center gap-1.5 transition ${isActive
-                    ? 'bg-[#8C3B2B] text-white font-medium shadow-sm'
-                    : 'text-[#5C544D] hover:bg-[#EFECE6]'
-                    }`}
+                  className={`whitespace-nowrap px-3.5 py-2 rounded-full text-sm flex items-center gap-1.5 transition ${
+                    isActive
+                      ? 'bg-[#8C3B2B] text-white font-medium shadow-sm'
+                      : 'text-[#4A433D]'
+                  }`}
+                  style={
+                    isActive
+                      ? { boxShadow: '0 3px 10px rgba(140, 59, 43, 0.28)' }
+                      : undefined
+                  }
                 >
                   <Icon className="w-4 h-4 shrink-0" />
                   <span>{item.label}</span>
@@ -493,32 +546,34 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
 
           {/* Кнопки справа: Язык + Добавить (только для админа) + Бургер */}
           <div className="flex items-center gap-2 shrink-0">
-            {/* Переключатель языка сайта */}
             <button
               onClick={() => {
                 const nextLang = lang === 'ru' ? 'os' : 'ru';
                 setLang(nextLang);
                 setPoemLang(nextLang);
               }}
-              className="whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E6DFD5] bg-white text-xs sm:text-sm font-semibold text-[#1F1C1A] hover:bg-[#EFECE6] transition"
+              className="whitespace-nowrap flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#1F1C1A] transition"
+              style={{
+                backgroundColor: '#FFFDF9',
+                border: '1px solid rgba(196, 148, 76, 0.5)',
+                boxShadow: '0 2px 6px rgba(44, 40, 37, 0.05)'
+              }}
               title="Сменить язык / Ӕвзаг аивын"
             >
               <Icons.Globe className="w-4 h-4 text-[#8C3B2B]" />
               <span>{lang === 'ru' ? 'Иронау' : 'Русский'}</span>
             </button>
 
-            {/* Кнопка "+ Добавить" (видна только админу) */}
             {isAdmin && (
               <button
                 onClick={() => setAddModalOpen(true)}
-                className="whitespace-nowrap flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#2C2825] text-white text-xs sm:text-sm font-medium hover:bg-[#8C3B2B] transition"
+                className="whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2C2825] text-white text-xs sm:text-sm font-medium transition"
               >
                 <Icons.Plus className="w-4 h-4" />
-                <span className="hidden sm:inline">{t.addBtn.replace('+ ', '')}</span>
+                <span>{t.addBtn.replace('+ ', '')}</span>
               </button>
             )}
 
-            {/* Кнопка мобильного меню */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-lg text-[#2C2825]"
@@ -539,10 +594,11 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition ${isActive
-                    ? 'bg-[#8C3B2B] text-white'
-                    : 'text-[#4A433D]'
-                    }`}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition ${
+                    isActive
+                      ? 'bg-[#8C3B2B] text-white'
+                      : 'text-[#4A433D]'
+                  }`}
                 >
                   <Icon className="w-5 h-5" />
                   {item.label}
@@ -552,8 +608,6 @@ const familyArchiveList = Array.from({ length: 64 }, (_, i) => {
           </div>
         )}
       </header>
-
-
 
       {/* ОСНОВНОЙ КОНТЕНТ */}
       <main className="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
