@@ -686,38 +686,51 @@ export default function App() {
                 </div>
 
                 {/* Совместный архивный портрет в золотой музейной раме */}
-                <div className="flex justify-center" style={{ margin: '0.5rem auto 1rem' }}>
+                <div className="flex justify-center" style={{ margin: '0.75rem auto 1.25rem' }}>
                   <div
                     style={{
-                      width: '210px',
-                      height: '155px',
+                      width: '290px',
+                      height: '230px',
                       padding: '4px',
-                      borderRadius: '16px',
+                      borderRadius: '18px',
                       background: 'linear-gradient(135deg, #E8C078 0%, #C4944C 50%, #8C3B2B 100%)',
-                      boxShadow: '0 14px 34px rgba(0, 0, 0, 0.48)'
+                      boxShadow: '0 16px 38px rgba(0, 0, 0, 0.5)'
                     }}
                   >
-                    <img
-                      src="/images/portraits/together.jpg"
-                      onError={(e) => {
-                        if (!e.currentTarget.dataset.triedPng) {
-                          e.currentTarget.dataset.triedPng = 'true';
-                          e.currentTarget.src = '/images/portraits/together.png';
-                        }
-                      }}
-                      alt={lang === 'ru' ? 'Галина Келехсаева и Хаджи-Умар Алборты' : 'Келехсаты Галинӕ ӕмӕ Ӕлборты Хадзы-Умар'}
+                    <div
                       style={{
                         width: '100%',
                         height: '100%',
-                        objectFit: 'cover',
-                        objectPosition: 'center 25%',
-                        borderRadius: '12px',
+                        borderRadius: '14px',
                         border: '2px solid #241C18',
-                        display: 'block'
+                        overflow: 'hidden',
+                        position: 'relative',
+                        backgroundColor: '#191513'
                       }}
-                    />
+                    >
+                      <img
+                        src="/images/portraits/together.jpg"
+                        onError={(e) => {
+                          if (!e.currentTarget.dataset.triedPng) {
+                            e.currentTarget.dataset.triedPng = 'true';
+                            e.currentTarget.src = '/images/portraits/together.png';
+                          }
+                        }}
+                        alt={lang === 'ru' ? 'Галина Келехсаева и Хаджи-Умар Алборты' : 'Келехсаты Галинӕ ӕмӕ Ӕлборты Хадзы-Умар'}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          objectPosition: 'center 28%',
+                          transform: 'scale(1.38)',
+                          transformOrigin: 'center 32%',
+                          display: 'block'
+                        }}
+                      />
+                    </div>
                   </div>
                 </div>
+
 
                 <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
                   {t.heroTitle}
