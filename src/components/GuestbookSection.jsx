@@ -56,53 +56,31 @@ export default function GuestbookSection({ lang, isAdmin, Icons }) {
     const cleanCity = city.trim() || (lang === 'ru' ? 'Осетия' : 'Ирыстон');
     const cleanText = text.trim();
 
-    if (!isScriptConfigured) {
-      const localEntry = {
-        id: Date.now(),
-        name: cleanName,
-        city: cleanCity,
-        date: formattedDate,
-        text: cleanText
-      };
-      const updated = [localEntry, ...cloudEntries];
-      setCloudEntries(updated);
-      localStorage.setItem('heritage_guestbook_custom_v1', JSON.stringify(updated));
-      setName('');
-      setCity('');
-      setText('');
-      setSubmitted(true);
-      setTimeout(() => setSubmitted(false), 4000);
-      return;
-    }
-
     setSending(true);
     try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          name: cleanName,
-          city: cleanCity,
-          date: formattedDate,
-          text: cleanText
-        })
-      });
+      const url = new URL(GOOGLE_SCRIPT_URL);
+      url.searchParams.set('action', 'add');
+      url.searchParams.set('name', cleanName);
+      url.searchParams.set('city', cleanCity);
+      url.searchParams.set('date', formattedDate);
+      url.searchParams.set('text', cleanText);
 
-      const optimisticEntry = {
-        id: Date.now(),
+      const res = await fetch(url.toString());
+      const data = res.ok ? await res.json() : {};
+
+      const newEntry = {
+        id: data.id || Date.now(),
         name: cleanName,
         city: cleanCity,
         date: formattedDate,
         text: cleanText
       };
-      setCloudEntries([optimisticEntry, ...cloudEntries]);
+      setCloudEntries([newEntry, ...cloudEntries]);
       setName('');
       setCity('');
       setText('');
       setSubmitted(true);
       setTimeout(() => setSubmitted(false), 4000);
-      setTimeout(fetchEntries, 1500);
     } catch (err) {
       console.error('Ошибка отправки отзыва:', err);
     } finally {
@@ -113,25 +91,17 @@ export default function GuestbookSection({ lang, isAdmin, Icons }) {
   const handleDelete = async (entryId) => {
     if (!window.confirm('Удалить эту запись из гостевой книги?')) return;
 
-    if (!isScriptConfigured) {
-      const updated = cloudEntries.filter((item) => item.id !== entryId);
-      setCloudEntries(updated);
-      localStorage.setItem('heritage_guestbook_custom_v1', JSON.stringify(updated));
-      return;
-    }
-
     try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'delete', id: entryId })
-      });
+      const url = new URL(GOOGLE_SCRIPT_URL);
+      url.searchParams.set('action', 'delete');
+      url.searchParams.set('id', String(entryId));
+      await fetch(url.toString());
       setCloudEntries(cloudEntries.filter((item) => item.id !== entryId));
     } catch (err) {
       console.error('Ошибка удаления:', err);
     }
   };
+
 
   return (
     <div className="space-y-6 pt-4">
