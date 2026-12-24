@@ -685,51 +685,74 @@ export default function App() {
                   <span className="text-gold text-sm">❖</span>
                 </div>
 
-                {/* Совместный архивный портрет в золотой музейной раме */}
-                <div className="flex justify-center" style={{ margin: '0.75rem auto 1.25rem' }}>
+                {/* Совместный архивный портрет в двойной музейной раме */}
+                <div className="flex justify-center" style={{ margin: '0.75rem auto 1.35rem' }}>
                   <div
                     style={{
-                      width: '290px',
-                      height: '230px',
-                      padding: '4px',
-                      borderRadius: '18px',
-                      background: 'linear-gradient(135deg, #E8C078 0%, #C4944C 50%, #8C3B2B 100%)',
-                      boxShadow: '0 16px 38px rgba(0, 0, 0, 0.5)'
+                      width: '310px',
+                      height: '245px',
+                      padding: '5px',
+                      borderRadius: '20px',
+                      background: 'linear-gradient(135deg, #F0CE8D 0%, #C4944C 48%, #7C3224 100%)',
+                      boxShadow: '0 20px 45px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 192, 120, 0.25)'
                     }}
                   >
                     <div
                       style={{
                         width: '100%',
                         height: '100%',
-                        borderRadius: '14px',
-                        border: '2px solid #241C18',
-                        overflow: 'hidden',
-                        position: 'relative',
-                        backgroundColor: '#191513'
+                        padding: '4px',
+                        borderRadius: '15px',
+                        backgroundColor: '#1E1714',
+                        border: '1px solid rgba(232, 192, 120, 0.35)'
                       }}
                     >
-                      <img
-                        src="/images/portraits/together.jpg"
-                        onError={(e) => {
-                          if (!e.currentTarget.dataset.triedPng) {
-                            e.currentTarget.dataset.triedPng = 'true';
-                            e.currentTarget.src = '/images/portraits/together.png';
-                          }
-                        }}
-                        alt={lang === 'ru' ? 'Галина Келехсаева и Хаджи-Умар Алборты' : 'Келехсаты Галинӕ ӕмӕ Ӕлборты Хадзы-Умар'}
+                      <div
                         style={{
                           width: '100%',
                           height: '100%',
-                          objectFit: 'cover',
-                          objectPosition: 'center 28%',
-                          transform: 'scale(1.38)',
-                          transformOrigin: 'center 32%',
-                          display: 'block'
+                          borderRadius: '11px',
+                          overflow: 'hidden',
+                          position: 'relative',
+                          backgroundColor: '#191513'
                         }}
-                      />
+                      >
+                        <img
+                          src="/images/portraits/together.jpg"
+                          onError={(e) => {
+                            if (!e.currentTarget.dataset.triedPng) {
+                              e.currentTarget.dataset.triedPng = 'true';
+                              e.currentTarget.src = '/images/portraits/together.png';
+                            }
+                          }}
+                          alt={lang === 'ru' ? 'Галина Келехсаева и Хаджи-Умар Алборты' : 'Келехсаты Галинӕ ӕмӕ Ӕлборты Хадзы-Умар'}
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            objectPosition: 'center 28%',
+                            transform: 'scale(1.44)',
+                            transformOrigin: 'center 32%',
+                            filter: 'contrast(1.06) sepia(0.14)',
+                            display: 'block'
+                          }}
+                        />
+                        {/* Мягкая музейная виньетка по краям под стеклом */}
+                        <div
+                          aria-hidden="true"
+                          style={{
+                            position: 'absolute',
+                            inset: 0,
+                            borderRadius: '11px',
+                            boxShadow: 'inset 0 0 26px 8px rgba(20, 15, 12, 0.72)',
+                            pointerEvents: 'none'
+                          }}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
+
 
 
                 <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
