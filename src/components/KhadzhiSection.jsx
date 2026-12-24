@@ -278,18 +278,29 @@ useEffect(() => {
                     <p className="font-semibold text-[#1F1C1A]">{s.titleOs}</p>
                     <p className="text-[#5C544D]">{s.titleRu}</p>
                   </div>
-                  {s.content && (
-                    <button
-                      onClick={() => setSelectedInfoItem(s)}
-                      className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full shrink-0 hover:bg-[#EBF0F5] transition"
-                    >
-                      {lang === 'ru' ? 'Подробнее' : 'Лӕмбынӕг'}
-                    </button>
-                  )}
+                  <div className="flex flex-col items-end gap-1.5 shrink-0">
+                    {s.pdfUrl && (
+                      <button
+                        onClick={() => setReadingBook(s)}
+                        className="px-3 py-1.5 bg-[#2B547E] text-white text-xs font-medium rounded-full hover:bg-[#1F3F60] transition flex items-center gap-1.5"
+                      >
+                        {lang === 'ru' ? 'Читать' : 'Кӕсын'}
+                      </button>
+                    )}
+                    {s.content && (
+                      <button
+                        onClick={() => setSelectedInfoItem(s)}
+                        className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E6DFD5] text-[#2B547E] text-xs font-medium rounded-full hover:bg-[#EBF0F5] transition"
+                      >
+                        {lang === 'ru' ? 'Подробнее' : 'Лӕмбынӕг'}
+                      </button>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
           </div>
+
         </div>
       )}
 
