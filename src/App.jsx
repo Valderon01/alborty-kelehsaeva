@@ -948,7 +948,6 @@ const showNextItem = (e) => {
           </p>
         </div>
       </footer>
-
       {/* МОДАЛЬНОЕ ОКНО: ПРОСМОТР КАРТИНЫ */}
       {selectedPainting && (
         <div
@@ -966,9 +965,12 @@ const showNextItem = (e) => {
               setTouchStartX(null);
             }}
             className="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl select-none"
-            style={{ touchAction: 'pan-y' }}
+            style={{ touchAction: 'pan-y', position: 'relative' }}
           >
-            <div className="relative bg-[#1A1817] flex items-center justify-center min-h-[300px] max-h-[70vh]">
+            <div
+              className="relative bg-[#1A1817] flex items-center justify-center max-h-[70vh]"
+              style={{ position: 'relative' }}
+            >
               <img
                 src={selectedPainting.image}
                 alt={selectedPainting.title}
@@ -976,27 +978,65 @@ const showNextItem = (e) => {
                 className="max-h-[70vh] w-auto object-contain"
               />
 
-              {/* Кнопка "Назад" */}
+              {/* Кнопка "Назад" слева */}
               {currentLightboxIndex !== -1 && (
                 <button
                   type="button"
                   onClick={showPrevItem}
                   aria-label="Предыдущее фото"
-                  className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 flex items-center justify-center rounded-full bg-black/75 hover:bg-[#8C3B2B] text-white border border-white/50 shadow-xl transition cursor-pointer"
+                  style={{
+                    position: 'absolute',
+                    left: '16px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    zIndex: 30,
+                    width: '46px',
+                    height: '46px',
+                    borderRadius: '50%',
+                    backgroundColor: 'rgba(20, 18, 17, 0.78)',
+                    border: '1.5px solid rgba(255, 255, 255, 0.7)',
+                    color: '#FFFFFF',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.45)',
+                    fontSize: '26px',
+                    lineHeight: 1
+                  }}
                 >
-                  <span className="text-2xl leading-none pb-1">‹</span>
+                  &#8249;
                 </button>
               )}
 
-              {/* Кнопка "Вперёд" */}
+              {/* Кнопка "Вперёд" справа */}
               {currentLightboxIndex !== -1 && (
                 <button
                   type="button"
                   onClick={showNextItem}
                   aria-label="Следующее фото"
-                  className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 flex items-center justify-center rounded-full bg-black/75 hover:bg-[#8C3B2B] text-white border border-white/50 shadow-xl transition cursor-pointer"
+                  style={{
+                    position: 'absolute',
+                    right: '16px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    zIndex: 30,
+                    width: '46px',
+                    height: '46px',
+                    borderRadius: '50%',
+                    backgroundColor: 'rgba(20, 18, 17, 0.78)',
+                    border: '1.5px solid rgba(255, 255, 255, 0.7)',
+                    color: '#FFFFFF',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.45)',
+                    fontSize: '26px',
+                    lineHeight: 1
+                  }}
                 >
-                  <span className="text-2xl leading-none pb-1">›</span>
+                  &#8250;
                 </button>
               )}
 
@@ -1004,7 +1044,8 @@ const showNextItem = (e) => {
               <button
                 type="button"
                 onClick={() => setSelectedPainting(null)}
-                className="absolute top-4 right-4 z-20 bg-black/75 hover:bg-[#8C3B2B] text-white border border-white/40 p-2 rounded-full transition cursor-pointer"
+                className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition"
+                style={{ zIndex: 30 }}
               >
                 <Icons.X className="w-5 h-5" />
               </button>
@@ -1027,6 +1068,7 @@ const showNextItem = (e) => {
           </div>
         </div>
       )}
+
 
 
 
