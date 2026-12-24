@@ -976,6 +976,7 @@ const showNextItem = (e) => {
                 alt={selectedPainting.title}
                 draggable="false"
                 className="max-h-[70vh] w-auto object-contain"
+                style={{ position: 'relative', zIndex: 1 }}
               />
 
               {/* Кнопка "Назад" слева */}
@@ -989,23 +990,24 @@ const showNextItem = (e) => {
                     left: '16px',
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    zIndex: 30,
-                    width: '46px',
-                    height: '46px',
+                    zIndex: 50,
+                    width: '48px',
+                    height: '48px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(20, 18, 17, 0.78)',
-                    border: '1.5px solid rgba(255, 255, 255, 0.7)',
+                    backgroundColor: 'rgba(20, 18, 17, 0.85)',
+                    border: '2px solid rgba(255, 255, 255, 0.85)',
                     color: '#FFFFFF',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.45)',
-                    fontSize: '26px',
-                    lineHeight: 1
+                    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.5)',
+                    padding: 0
                   }}
                 >
-                  &#8249;
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
                 </button>
               )}
 
@@ -1020,23 +1022,24 @@ const showNextItem = (e) => {
                     right: '16px',
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    zIndex: 30,
-                    width: '46px',
-                    height: '46px',
+                    zIndex: 50,
+                    width: '48px',
+                    height: '48px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(20, 18, 17, 0.78)',
-                    border: '1.5px solid rgba(255, 255, 255, 0.7)',
+                    backgroundColor: 'rgba(20, 18, 17, 0.85)',
+                    border: '2px solid rgba(255, 255, 255, 0.85)',
                     color: '#FFFFFF',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.45)',
-                    fontSize: '26px',
-                    lineHeight: 1
+                    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.5)',
+                    padding: 0
                   }}
                 >
-                  &#8250;
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
                 </button>
               )}
 
@@ -1045,7 +1048,7 @@ const showNextItem = (e) => {
                 type="button"
                 onClick={() => setSelectedPainting(null)}
                 className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition"
-                style={{ zIndex: 30 }}
+                style={{ zIndex: 50 }}
               >
                 <Icons.X className="w-5 h-5" />
               </button>
@@ -1068,6 +1071,7 @@ const showNextItem = (e) => {
           </div>
         </div>
       )}
+
 
 
 
