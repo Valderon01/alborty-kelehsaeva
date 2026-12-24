@@ -265,7 +265,7 @@ const INITIAL_PHOTOS = [
 ];
 
 export default function App() {
-  const [lang, setLang] = useState('ru'); // 'ru' | 'os'
+  const [lang, setLang] = useState(() => localStorage.getItem('heritage_lang') || 'ru');
   const t = TRANSLATIONS[lang];
 
   const [activeTab, setActiveTab] = useState(() => {
@@ -286,7 +286,7 @@ export default function App() {
   }, [activeTab]);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [isAdmin, setIsAdmin] = useState(() => {
+  const [isAdmin, setIsAdmin] = useState(() => {
     if (window.location.hash === '#admin') {
       localStorage.setItem('heritage_is_admin', 'true');
       return true;
@@ -296,11 +296,12 @@ export default function App() {
 
   const [selectedPainting, setSelectedPainting] = useState(null);
   const [touchStartX, setTouchStartX] = useState(null);
-  const [poemLang, setPoemLang] = useState('ru');
+  const [poemLang, setPoemLang] = useState(() => localStorage.getItem('heritage_lang') || 'ru');
   const [artFilter, setArtFilter] = useState('Все');
   const [artistFilter, setArtistFilter] = useState('Все');
   const [selectedDynastyArtist, setSelectedDynastyArtist] = useState(null);
   const [formAuthor, setFormAuthor] = useState('Галина Келехсаева');
+
 
 
   // Данные с сохранением в браузере
@@ -579,11 +580,10 @@ export default function App() {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`whitespace-nowrap px-3.5 py-2 rounded-full text-sm flex items-center gap-1.5 transition ${
-                    isActive
-                      ? 'bg-[#8C3B2B] text-white font-medium shadow-sm'
-                      : 'text-[#4A433D]'
-                  }`}
+                  className={`whitespace-nowrap px-3.5 py-2 rounded-full text-sm flex items-center gap-1.5 transition ${isActive
+                    ? 'bg-[#8C3B2B] text-white font-medium shadow-sm'
+                    : 'text-[#4A433D]'
+                    }`}
                   style={
                     isActive
                       ? { boxShadow: '0 3px 10px rgba(140, 59, 43, 0.28)' }
@@ -602,6 +602,7 @@ export default function App() {
             <button
               onClick={() => {
                 const nextLang = lang === 'ru' ? 'os' : 'ru';
+                localStorage.setItem('heritage_lang', nextLang);
                 setLang(nextLang);
                 setPoemLang(nextLang);
               }}
@@ -637,6 +638,7 @@ export default function App() {
           </div>
         </div>
 
+
         {/* Выпадающее меню для телефона */}
         {mobileMenuOpen && (
           <div
@@ -650,11 +652,10 @@ export default function App() {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition ${
-                    isActive
-                      ? 'bg-[#8C3B2B] text-white'
-                      : 'text-[#4A433D]'
-                  }`}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition ${isActive
+                    ? 'bg-[#8C3B2B] text-white'
+                    : 'text-[#4A433D]'
+                    }`}
                 >
                   <Icon className="w-5 h-5" />
                   {item.label}
