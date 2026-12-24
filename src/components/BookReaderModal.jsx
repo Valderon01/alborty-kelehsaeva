@@ -16,16 +16,17 @@ function loadPdfJs() {
   });
 }
 
-function PdfPageCanvas({ pdfDoc, pageNum, containerHeight, onVisible }) {
+function PdfPageCanvas({ pdfDoc, pageNum, containerHeight, containerWidth, shouldRender, onVisible }) {
   const canvasRef = useRef(null);
   const wrapperRef = useRef(null);
+  const [dimensions, setDimensions] = useState({ width: 280, height: 400 });
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) onVisible(pageNum);
       },
-      { threshold: 0.55 }
+      { threshold: 0.45 }
     );
     if (wrapperRef.current) observer.observe(wrapperRef.current);
     return () => observer.disconnect();
@@ -36,22 +37,42 @@ function PdfPageCanvas({ pdfDoc, pageNum, containerHeight, onVisible }) {
     let renderTask = null;
 
     async function renderPage() {
-      if (!pdfDoc || !canvasRef.current || !containerHeight) return;
+      if (!pdfDoc || !containerHeight) return;
       const page = await pdfDoc.getPage(pageNum);
       if (cancelled) return;
 
       const unscaledViewport = page.getViewport({ scale: 1 });
-      const targetHeight = Math.max(400, containerHeight - 28);
-      const scale = targetHeight / unscaledViewport.height;
-      const outputScale = window.devicePixelRatio || 1;
+      const targetHeight = Math.max(360, containerHeight - 28);
+      let scale = targetHeight / unscaledViewport.height;
+
+      if (containerWidth && unscaledViewport.width * scale > containerWidth - 16) {
+        scale = (containerWidth - 16) / unscaledViewport.width;
+      }
+
       const viewport = page.getViewport({ scale });
+      const w = Math.floor(viewport.width);
+      const h = Math.floor(viewport.height);
+      setDimensions({ width: w, height: h });
 
       const canvas = canvasRef.current;
+      if (!canvas) return;
+
+      if (!shouldRender) {
+        canvas.width = 0;
+        canvas.height = 0;
+        return;
+      }
+
+      const isMobile = window.innerWidth < 768;
+      const outputScale = isMobile
+        ? Math.min(window.devicePixelRatio || 1, 1.5)
+        : Math.min(window.devicePixelRatio || 1, 2);
+
       const ctx = canvas.getContext('2d');
-      canvas.width = Math.floor(viewport.width * outputScale);
-      canvas.height = Math.floor(viewport.height * outputScale);
-      canvas.style.width = `${Math.floor(viewport.width)}px`;
-      canvas.style.height = `${Math.floor(viewport.height)}px`;
+      canvas.width = Math.floor(w * outputScale);
+      canvas.height = Math.floor(h * outputScale);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
 
       ctx.setTransform(outputScale, 0, 0, outputScale, 0, 0);
 
@@ -66,7 +87,7 @@ function PdfPageCanvas({ pdfDoc, pageNum, containerHeight, onVisible }) {
       cancelled = true;
       if (renderTask) renderTask.cancel();
     };
-  }, [pdfDoc, pageNum, containerHeight]);
+  }, [pdfDoc, pageNum, containerHeight, containerWidth, shouldRender]);
 
   return (
     <div
@@ -75,10 +96,20 @@ function PdfPageCanvas({ pdfDoc, pageNum, containerHeight, onVisible }) {
       className="flex justify-center items-center py-3 snap-center shrink-0"
     >
       <div
-        style={{ boxShadow: '0 12px 35px rgba(44, 40, 37, 0.16)' }}
-        className="bg-white rounded-lg overflow-hidden border border-[#E3D7C5]"
+        style={{
+          width: `${dimensions.width}px`,
+          height: `${dimensions.height}px`,
+          boxShadow: '0 12px 35px rgba(44, 40, 37, 0.16)'
+        }}
+        className="bg-white rounded-lg overflow-hidden border border-[#E3D7C5] flex items-center justify-center"
       >
-        <canvas ref={canvasRef} className="block" />
+        {shouldRender ? (
+          <canvas ref={canvasRef} className="block" />
+        ) : (
+          <span className="text-xs text-[#9E958C] font-medium">
+            {pageNum}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -89,19 +120,31 @@ export default function BookReaderModal({ book, onClose, lang, Icons }) {
   const [numPages, setNumPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
-  const [viewportHeight, setViewportHeight] = useState(650);
+  const [viewportSize, setViewportSize] = useState({ height: 650, width: 800 });
   const scrollContainerRef = useRef(null);
 
   useEffect(() => {
     if (!book?.pdfUrl) return;
     let isMounted = true;
+    let loadedDoc = null;
     setLoading(true);
     setCurrentPage(1);
+    setPdfDoc(null);
 
     loadPdfJs()
-      .then((pdfjsLib) => pdfjsLib.getDocument(book.pdfUrl).promise)
+      .then((pdfjsLib) =>
+        pdfjsLib.getDocument({
+          url: book.pdfUrl,
+          disableAutoFetch: true,
+          disableStream: false
+        }).promise
+      )
       .then((doc) => {
-        if (!isMounted) return;
+        if (!isMounted) {
+          doc.destroy();
+          return;
+        }
+        loadedDoc = doc;
         setPdfDoc(doc);
         setNumPages(doc.numPages);
         setLoading(false);
@@ -110,13 +153,19 @@ export default function BookReaderModal({ book, onClose, lang, Icons }) {
         if (isMounted) setLoading(false);
       });
 
-    return () => { isMounted = false; };
+    return () => {
+      isMounted = false;
+      if (loadedDoc) loadedDoc.destroy();
+    };
   }, [book]);
 
   useEffect(() => {
     const updateSize = () => {
       if (scrollContainerRef.current) {
-        setViewportHeight(scrollContainerRef.current.clientHeight);
+        setViewportSize({
+          height: scrollContainerRef.current.clientHeight,
+          width: scrollContainerRef.current.clientWidth
+        });
       }
     };
     updateSize();
@@ -150,13 +199,13 @@ export default function BookReaderModal({ book, onClose, lang, Icons }) {
           }}
           className="px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0 text-white"
         >
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <span className="text-[#E8C078] text-lg hidden sm:inline">❖</span>
-            <div>
+            <div className="min-w-0">
               <span className="block text-xs font-bold uppercase tracking-wider text-[#E8C078]">
                 {book.year} • {lang === 'ru' ? 'Собрание сочинений Хаджи-Умара Алборты' : 'Ӕлборты Хадзы-Умары уацмыстӕ'}
               </span>
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-white leading-tight">
+              <h3 className="font-serif text-base sm:text-xl font-bold text-white leading-tight truncate">
                 {lang === 'ru' ? book.titleRu : book.titleOs}
               </h3>
             </div>
@@ -165,10 +214,11 @@ export default function BookReaderModal({ book, onClose, lang, Icons }) {
           <div className="flex items-center gap-2 shrink-0">
             <a
               href={book.pdfUrl}
-              download
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#8C3B2B] text-white text-xs font-semibold hover:opacity-90 transition"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#8C3B2B] text-white text-xs font-semibold hover:opacity-90 transition"
             >
-              {lang === 'ru' ? 'Скачать PDF ↓' : 'Рафыссын PDF ↓'}
+              {lang === 'ru' ? 'PDF ↓' : 'PDF ↓'}
             </a>
             <button
               onClick={onClose}
@@ -228,7 +278,7 @@ export default function BookReaderModal({ book, onClose, lang, Icons }) {
               <div className="flex gap-2">
                 <button
                   onClick={() => goToPage(currentPage - 1)}
-                  disabled={currentPage <= 1}
+                                    disabled={currentPage <= 1}
                   className="flex-1 py-2 rounded-xl border border-[#E3D7C5] bg-white text-xs font-semibold text-[#1F1C1A] hover:bg-[#EFECE6] transition disabled:opacity-40"
                 >
                   ← {lang === 'ru' ? 'Назад' : 'Фӕстӕмӕ'}
@@ -259,7 +309,9 @@ export default function BookReaderModal({ book, onClose, lang, Icons }) {
                   key={pageNum}
                   pdfDoc={pdfDoc}
                   pageNum={pageNum}
-                  containerHeight={viewportHeight}
+                  containerHeight={viewportSize.height}
+                  containerWidth={viewportSize.width}
+                  shouldRender={Math.abs(pageNum - currentPage) <= 2}
                   onVisible={setCurrentPage}
                 />
               ))
