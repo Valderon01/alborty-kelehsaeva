@@ -719,7 +719,7 @@ export default function App() {
                         }}
                       >
                         <img
-                          src="/images/portraits/together.jpg"
+                          src="/images/portraits/together.jpg?v=2"
                           onError={(e) => {
                             if (!e.currentTarget.dataset.triedPng) {
                               e.currentTarget.dataset.triedPng = 'true';
