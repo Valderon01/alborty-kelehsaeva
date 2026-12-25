@@ -155,6 +155,8 @@ export default function GuestbookSection({ lang, isAdmin, Icons }) {
           <textarea
             rows={3}
             required
+            style={{ resize: 'vertical', maxWidth: '100%' }}
+            className="w-full max-w-full resize-y px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E3D7C5] text-sm focus:outline-none focus:border-[#8C3B2B]"
             placeholder={
               lang === 'ru'
                 ? 'Напишите несколько тёплых строк...'
