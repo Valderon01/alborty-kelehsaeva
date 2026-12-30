@@ -88,7 +88,6 @@ export default function KhadzhiSection({
           </div>
         </div>
 
-
         <div className="flex flex-wrap gap-2 pt-2 border-t border-[#E6DFD5]">
           {subTabs.map((tab) => (
             <button
@@ -363,7 +362,6 @@ export default function KhadzhiSection({
         </div>
       )}
 
-
       {/* Окно просмотра аннотации книги или научного труда */}
       {selectedInfoItem && (
         <div
@@ -401,7 +399,6 @@ export default function KhadzhiSection({
           </div>
         </div>
       )}
-
 
       <BookReaderModal
         book={readingBook}
