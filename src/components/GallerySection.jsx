@@ -90,7 +90,7 @@ export default function GallerySection({
           </h1>
           <p className="text-[#4A433D] leading-relaxed text-sm sm:text-base max-w-3xl">
             {lang === 'ru'
-              ? 'Полотна Заслуженного художника РЮО, Заслуженного педагога РЮО, ветерана труда Южной Осетии Галины Кимовны Келехсаевой, Заслуженного художника РЮО, Заслуженного педагога РЮО, ветерана труда Ахсара (Æхсæртæга) Алборты и художницы Ацырухс Алборты.'
+              ? 'Полотна Заслуженного художника РЮО, Заслуженного педагога РЮО, ветерана труда Южной Осетии Галины Кимичовны Келехсаевой, Заслуженного художника РЮО, Заслуженного педагога РЮО, ветерана труда Ахсара (Æхсæртæга) Алборты и художницы Ацырухс Алборты.'
               : 'Хуссар Ирыстоны Адӕмон нывгӕнӕг Челæхсатæ Ганинӕйы, РХИ-йы Сгуыхт нывгӕнӕг Ӕлборты Ӕхсӕртӕджы ӕмӕ нывгӕнӕг Ӕлборты Ацырухсы куыстытӕ.'}
           </p>
         </div>
@@ -114,11 +114,10 @@ export default function GallerySection({
               <button
                 key={cat.key}
                 onClick={() => setArtFilter(cat.key)}
-                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition ${
-                  artFilter === cat.key
+                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition ${artFilter === cat.key
                     ? 'bg-[#2C2825] text-white'
                     : 'bg-white border border-[#E6DFD5] text-[#5C544D] hover:bg-[#EFECE6]'
-                }`}
+                  }`}
               >
                 {cat.label}
               </button>
@@ -135,11 +134,10 @@ export default function GallerySection({
             <button
               key={artist.key}
               onClick={() => setArtistFilter(artist.key)}
-              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${
-                artistFilter === artist.key
+              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${artistFilter === artist.key
                   ? 'bg-[#8C3B2B] text-white shadow-sm'
                   : 'bg-white border border-[#E6DFD5] text-[#4A433D] hover:bg-[#F5EBE8]'
-              }`}
+                }`}
             >
               {artist.label}
             </button>
