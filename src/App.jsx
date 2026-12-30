@@ -943,7 +943,7 @@ export default function App() {
           />
         )}
 
-        {/* 4. ВКЛАДКА «ВМЕСТЕ» */}
+{/* 4. ВКЛАДКА «ВМЕСТЕ» */}
         {activeTab === 'together' && (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -963,6 +963,37 @@ export default function App() {
                   {t.addBtn}
                 </button>
               )}
+            </div>
+
+            {/* Посвящение родителям от детей */}
+            <div className="museum-card rounded-2xl p-6 sm:p-10 text-center border border-[#C4944C]/40 relative overflow-hidden">
+              <div className="max-w-3xl mx-auto space-y-4">
+                <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#C4944C] to-transparent mx-auto" />
+
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#8C3B2B]">
+                  {lang === 'ru'
+                    ? 'Нашим дорогим и любимым родителям'
+                    : 'Нӕ зынаргъ ӕмӕ уарзон ныййарджытӕн'}
+                </h2>
+
+                <p className="font-serif text-lg sm:text-xl text-[#1F1C1A] italic leading-relaxed">
+                  {lang === 'ru'
+                    ? 'С бесконечной благодарностью и безмерной любовью к вам. Мама, спасибо тебе за тепло, нежность и заботу — за всё, что ты для нас сделала и продолжаешь делать. Папа, спасибо за твою любовь, силу и поддержку — ты навсегда в наших сердцах.'
+                    : 'Ӕнӕкӕрон бузныг ӕмӕ ӕгӕрон уарзондзинадимӕ. Мамӕ, бузныг дын дӕ хъарм зӕрдӕйы тыххӕй, дӕ рӕвдыд ӕмӕ аудындзинады тыххӕй — цыдӕриддӕр нын сарӕзтай ӕмӕ абон дӕр кӕныс, уый тыххӕй. Папӕ, бузныг дын дӕ уарзондзинад, дӕ ныфс ӕмӕ ӕххуысы тыххӕй — ды ӕнустӕм баззайдзынӕ нӕ зӕрдӕты.'}
+                </p>
+
+                <p className="font-serif text-lg sm:text-xl font-semibold text-[#1F1C1A]">
+                  {lang === 'ru' ? 'Мы любим вас бесконечно.' : 'Уарзӕм уӕ ӕнӕкӕрон.'}
+                </p>
+
+                <div className="pt-1 text-xs sm:text-sm uppercase tracking-[0.16em] text-[#8C3B2B] font-semibold">
+                  {lang === 'ru'
+                    ? 'Ваши дети — Ахсартаг, Агунда и Ацырухс'
+                    : 'Уӕ сывӕллӕттӕ — Ӕхсартӕг, Агуындӕ ӕмӕ Ацырухс'}
+                </div>
+
+                <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#C4944C] to-transparent mx-auto" />
+              </div>
             </div>
 
             {/* Хроника династии (Таймлайн) */}
@@ -1081,6 +1112,7 @@ export default function App() {
 
           </div>
         )}
+
 
 
         {/* 5. ВКЛАДКА «О НАС» */}
