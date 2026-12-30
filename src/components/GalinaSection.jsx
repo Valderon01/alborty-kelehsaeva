@@ -12,13 +12,13 @@ export default function GalinaSection({
   isAdmin,
   Icons
 }) {
-const [subTab, setSubTab] = useState(() => {
-  return localStorage.getItem('heritage_galina_subtab') || 'bio';
-});
+  const [subTab, setSubTab] = useState(() => {
+    return localStorage.getItem('heritage_galina_subtab') || 'bio';
+  });
 
-useEffect(() => {
-  localStorage.setItem('heritage_galina_subtab', subTab);
-}, [subTab]);
+  useEffect(() => {
+    localStorage.setItem('heritage_galina_subtab', subTab);
+  }, [subTab]);
 
 
   const subTabs = [
@@ -72,23 +72,16 @@ useEffect(() => {
             className="shrink-0"
           >
             <img
-              src="/images/portraits/galina.jpg"
+              src="/images/portraits/galina.jpg?v=3"
               onError={(e) => {
                 if (!e.currentTarget.dataset.triedPng) {
                   e.currentTarget.dataset.triedPng = 'true';
-                  e.currentTarget.src = '/images/portraits/galina.png';
+                  e.currentTarget.src = '/images/portraits/galina.png?v=3';
                 }
               }}
               alt={t.galinaName}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: 'center top',
-                borderRadius: '11px',
-                border: '2px solid #FAF8F5'
-              }}
             />
+
           </div>
           <div>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1C1A] leading-tight">
@@ -108,11 +101,10 @@ useEffect(() => {
             <button
               key={tab.id}
               onClick={() => setSubTab(tab.id)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition ${
-                subTab === tab.id
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition ${subTab === tab.id
                   ? 'bg-[#8C3B2B] text-white shadow-sm'
                   : 'bg-[#FAF8F5] border border-[#E6DFD5] text-[#5C544D] hover:bg-[#F5EBE8]'
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -156,11 +148,10 @@ useEffect(() => {
                 <button
                   key={cat.key}
                   onClick={() => setArtFilter(cat.key)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition ${
-                    artFilter === cat.key
+                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition ${artFilter === cat.key
                       ? 'bg-[#8C3B2B] text-white'
                       : 'bg-white border border-[#E6DFD5] text-[#5C544D] hover:bg-[#EFECE6]'
-                  }`}
+                    }`}
                 >
                   {cat.label}
                 </button>

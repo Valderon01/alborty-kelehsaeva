@@ -785,15 +785,16 @@ export default function App() {
                   <div className="flex items-center gap-4">
                     <div className="portrait-ring">
                       <img
-                        src="/images/portraits/galina.jpg"
+                        src="/images/portraits/galina.jpg?v=3"
                         onError={(e) => {
                           if (!e.currentTarget.dataset.triedPng) {
                             e.currentTarget.dataset.triedPng = 'true';
-                            e.currentTarget.src = '/images/portraits/galina.png';
+                            e.currentTarget.src = '/images/portraits/galina.png?v=3';
                           }
                         }}
                         alt={t.galinaName}
                       />
+
                     </div>
                     <div>
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5EBE8] text-[#8C3B2B] text-xs font-semibold mb-2">
@@ -828,9 +829,16 @@ export default function App() {
                   <div className="flex items-center gap-4">
                     <div className="portrait-ring">
                       <img
-                        src="/images/portraits/khadzhi.jpg"
+                        src="/images/portraits/khadzhi.jpg?v=3"
+                        onError={(e) => {
+                          if (!e.currentTarget.dataset.triedPng) {
+                            e.currentTarget.dataset.triedPng = 'true';
+                            e.currentTarget.src = '/images/portraits/khadzhi.png?v=3';
+                          }
+                        }}
                         alt={t.khadzhiName}
                       />
+
                     </div>
                     <div>
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF0F5] text-[#2B547E] text-xs font-medium mb-1.5">

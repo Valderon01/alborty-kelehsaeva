@@ -59,18 +59,17 @@ useEffect(() => {
             }}
             className="shrink-0"
           >
-            <img
-              src="/images/portraits/khadzhi.jpg"
-              alt={t.khadzhiName}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: 'center top',
-                borderRadius: '11px',
-                border: '2px solid #FAF8F5'
-              }}
-            />
+<img
+  src="/images/portraits/khadzhi.jpg?v=3"
+  onError={(e) => {
+    if (!e.currentTarget.dataset.triedPng) {
+      e.currentTarget.dataset.triedPng = 'true';
+      e.currentTarget.src = '/images/portraits/khadzhi.png?v=3';
+    }
+  }}
+  alt={t.khadzhiName}
+/>
+
           </div>
           <div>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1C1A] leading-tight">
