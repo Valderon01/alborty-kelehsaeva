@@ -7,31 +7,17 @@
 }
 
 body {
-  background-color: #2B211B;
+  background-color: #1F1916;
   color: #2C2825;
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
-  background-image:
-    /* Кинематографичный луч проектора в центре: яркий пергамент внутри, тёплый полумрак зала по краям */
-    radial-gradient(ellipse 62% 85% at 50% 42%,
-      #F6F0E4 0%,
-      #EFE6D6 58%,
-      #C9B79C 76%,
-      #594638 90%,
-      #261D17 100%),
-    /* Тонкая золотая рамка кадра 70-мм киноплёнки по периметру */
-    linear-gradient(90deg,
-      transparent 0%,
-      transparent 2.5%,
-      rgba(212, 163, 89, 0.35) 2.5%,
-      rgba(212, 163, 89, 0.35) calc(2.5% + 1px),
-      transparent calc(2.5% + 1px),
-      transparent calc(97.5% - 1px),
-      rgba(212, 163, 89, 0.35) calc(97.5% - 1px),
-      rgba(212, 163, 89, 0.35) 97.5%,
-      transparent 97.5%);
+  background-image: linear-gradient(180deg,
+      #181310 0%,
+      #241D18 45%,
+      #1A1512 100%);
   background-attachment: fixed;
 }
+
 
 .font-serif {
   font-family: 'Cormorant Garamond', Georgia, serif;
