@@ -62,10 +62,11 @@ export default function GalinaSection({
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
           <div
             style={{
-              width: '115px',
+              width: '125px',
               height: '150px',
               padding: '3px',
               borderRadius: '14px',
+              overflow: 'hidden',
               background: 'linear-gradient(135deg, #D4A359 0%, #8C3B2B 100%)',
               boxShadow: '0 8px 20px rgba(44, 40, 37, 0.14)'
             }}
@@ -80,10 +81,14 @@ export default function GalinaSection({
                 }
               }}
               alt={t.galinaName}
-              className="w-full h-full object-cover rounded-[11px]"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                borderRadius: '11px',
+                display: 'block'
+              }}
             />
-
-
           </div>
           <div>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1C1A] leading-tight">
@@ -91,11 +96,12 @@ export default function GalinaSection({
             </h1>
             <p className="text-sm text-[#7A7167] mt-1.5">
               {lang === 'ru'
-                ? 'Заслуженный художник РЮО, Заслуженный педагога РЮО, ветеран труда Республики Южная Осетия'
+                ? 'Заслуженный художник РЮО, Заслуженный педагог РЮО, ветеран труда Республики Южная Осетия'
                 : 'Республикӕ Хуссар Ирыстоны Адӕмон нывгӕнӕг'}
             </p>
           </div>
         </div>
+
 
         {/* Подвкладки внутри раздела бабушки */}
         <div className="flex flex-wrap gap-2 pt-2 border-t border-[#E6DFD5]">

@@ -50,10 +50,11 @@ export default function KhadzhiSection({
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
           <div
             style={{
-              width: '115px',
+              width: '125px',
               height: '150px',
               padding: '3px',
               borderRadius: '14px',
+              overflow: 'hidden',
               background: 'linear-gradient(135deg, #D4A359 0%, #8C3B2B 100%)',
               boxShadow: '0 8px 20px rgba(44, 40, 37, 0.14)'
             }}
@@ -68,10 +69,14 @@ export default function KhadzhiSection({
                 }
               }}
               alt={t.khadzhiName}
-              className="w-full h-full object-cover rounded-[11px]"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                borderRadius: '11px',
+                display: 'block'
+              }}
             />
-
-
           </div>
           <div>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F1C1A] leading-tight">
@@ -83,14 +88,15 @@ export default function KhadzhiSection({
           </div>
         </div>
 
+
         <div className="flex flex-wrap gap-2 pt-2 border-t border-[#E6DFD5]">
           {subTabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setSubTab(tab.id)}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition ${subTab === tab.id
-                  ? 'bg-[#2B547E] text-white shadow-sm'
-                  : 'bg-[#FAF8F5] border border-[#E6DFD5] text-[#5C544D] hover:bg-[#EBF0F5]'
+                ? 'bg-[#2B547E] text-white shadow-sm'
+                : 'bg-[#FAF8F5] border border-[#E6DFD5] text-[#5C544D] hover:bg-[#EBF0F5]'
                 }`}
             >
               {tab.label}
