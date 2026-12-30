@@ -7,44 +7,31 @@
 }
 
 body {
-  background-color: #EFE6D5;
+  background-color: #2B211B;
   color: #2C2825;
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
   background-image:
-    /* Восходящие золотые лучи ар-деко (эффект голливудских прожекторов) */
-    repeating-conic-gradient(from -18deg at 50% 115%,
-      rgba(196, 148, 76, 0.065) 0deg 3deg,
-      transparent 3deg 9deg),
-    /* Тёплый луч софита в центре экрана */
-    radial-gradient(ellipse 68% 50% at 50% 18%, rgba(255, 253, 246, 0.96) 0%, transparent 72%),
-    /* Архитектурная двойная золотая рамка по полям экрана (Art Deco) */
+    /* Кинематографичный луч проектора в центре: яркий пергамент внутри, тёплый полумрак зала по краям */
+    radial-gradient(ellipse 62% 85% at 50% 42%,
+      #F6F0E4 0%,
+      #EFE6D6 58%,
+      #C9B79C 76%,
+      #594638 90%,
+      #261D17 100%),
+    /* Тонкая золотая рамка кадра 70-мм киноплёнки по периметру */
     linear-gradient(90deg,
       transparent 0%,
-      transparent 3.5%,
-      rgba(184, 134, 59, 0.28) 3.5%,
-      rgba(184, 134, 59, 0.28) calc(3.5% + 1px),
-      transparent calc(3.5% + 1px),
-      transparent calc(3.5% + 6px),
-      rgba(184, 134, 59, 0.14) calc(3.5% + 6px),
-      rgba(184, 134, 59, 0.14) calc(3.5% + 7px),
-      transparent calc(3.5% + 7px),
-      transparent calc(96.5% - 7px),
-      rgba(184, 134, 59, 0.14) calc(96.5% - 7px),
-      rgba(184, 134, 59, 0.14) calc(96.5% - 6px),
-      transparent calc(96.5% - 6px),
-      transparent calc(96.5% - 1px),
-      rgba(184, 134, 59, 0.28) calc(96.5% - 1px),
-      rgba(184, 134, 59, 0.28) 96.5%,
-      transparent 96.5%),
-    /* Тёплый бархатный оттенок шампанского и античного золота по краям */
-    radial-gradient(circle at 50% 50%, transparent 52%, rgba(198, 174, 138, 0.45) 100%);
+      transparent 2.5%,
+      rgba(212, 163, 89, 0.35) 2.5%,
+      rgba(212, 163, 89, 0.35) calc(2.5% + 1px),
+      transparent calc(2.5% + 1px),
+      transparent calc(97.5% - 1px),
+      rgba(212, 163, 89, 0.35) calc(97.5% - 1px),
+      rgba(212, 163, 89, 0.35) 97.5%,
+      transparent 97.5%);
   background-attachment: fixed;
 }
-
-
-
-
 
 .font-serif {
   font-family: 'Cormorant Garamond', Georgia, serif;
