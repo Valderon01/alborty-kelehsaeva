@@ -7,14 +7,21 @@
 }
 
 body {
-  background-color: #1F1916;
+  background-color: #EDE5D7;
   color: #2C2825;
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
-  background-image: linear-gradient(180deg,
-      #181310 0%,
-      #241D18 45%,
-      #1A1512 100%);
+  background-image:
+    /* Мягкий тёплый свет выставочного софита сверху по центру */
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 253, 248, 0.92) 0%, transparent 65%),
+    /* Тёплый терракотовый отсвет слева (палитра живописи) */
+    radial-gradient(circle at 10% 22%, rgba(140, 59, 43, 0.14) 0%, transparent 45%),
+    /* Благородный горный синий акцент справа (поэзия и наука) */
+    radial-gradient(circle at 90% 25%, rgba(43, 84, 126, 0.12) 0%, transparent 45%),
+    /* Золотистое тепло пергамента в нижней части */
+    radial-gradient(circle at 50% 90%, rgba(196, 148, 76, 0.16) 0%, transparent 55%),
+    /* Деликатная тёплая виньетка по краям */
+    radial-gradient(circle at 50% 50%, transparent 55%, rgba(196, 180, 156, 0.38) 100%);
   background-attachment: fixed;
 }
 
