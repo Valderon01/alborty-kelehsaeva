@@ -719,7 +719,7 @@ export default function App() {
                         }}
                       >
                         <img
-                          src="/images/portraits/together.jpg?v=2"
+                          src="/images/portraits/together.jpg?v=3"
                           onError={(e) => {
                             if (!e.currentTarget.dataset.triedPng) {
                               e.currentTarget.dataset.triedPng = 'true';
@@ -943,7 +943,7 @@ export default function App() {
           />
         )}
 
-{/* 4. ВКЛАДКА «ВМЕСТЕ» */}
+        {/* 4. ВКЛАДКА «ВМЕСТЕ» */}
         {activeTab === 'together' && (
           <div className="space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -1099,12 +1099,13 @@ export default function App() {
                     className="museum-card group"
                   >
                     <img
-                      src={item.image}
+                      src={`${item.image}?v=3`}
                       alt={item.title}
                       loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                       className="group-hover:scale-105 transition duration-500"
                     />
+
                   </div>
                 ))}
               </div>
