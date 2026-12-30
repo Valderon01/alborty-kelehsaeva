@@ -7,25 +7,22 @@
 }
 
 body {
-  background-color: #EDE5D7;
+  background-color: #161311;
   color: #2C2825;
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
   background-image:
-    /* Тёплый выставочный свет над экспозицией */
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 252, 244, 0.92) 0%, transparent 65%),
-    /* Насыщенный терракотовый отсвет (палитра живописи) */
-    radial-gradient(circle at 8% 22%, rgba(140, 59, 43, 0.16) 0%, transparent 45%),
-    /* Благородный горный синий акцент (поэзия и наука) */
-    radial-gradient(circle at 92% 25%, rgba(43, 84, 126, 0.14) 0%, transparent 45%),
-    /* Золотистое тепло в нижней части */
-    radial-gradient(circle at 50% 90%, rgba(196, 148, 76, 0.18) 0%, transparent 55%),
-    /* Виньетка музейного зала по краям */
-    radial-gradient(circle at 50% 50%, transparent 50%, rgba(188, 172, 148, 0.45) 100%),
-    /* Осязаемая фактура хлопкового холста и бумаги */
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.055'/%3E%3C/svg%3E");
+    /* Тёплый луч кинопроектора / музейного софита сверху по центру */
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(196, 148, 76, 0.22) 0%, transparent 70%),
+    /* Глубокий бордово-терракотовый отсвет слева */
+    radial-gradient(circle at 12% 35%, rgba(140, 59, 43, 0.24) 0%, transparent 50%),
+    /* Ночной горный синий отсвет справа */
+    radial-gradient(circle at 88% 40%, rgba(43, 84, 126, 0.22) 0%, transparent 50%),
+    /* Киноплёночное зерно (4% прозрачности) */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='filmGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23filmGrain)' opacity='0.04'/%3E%3C/svg%3E");
   background-attachment: fixed;
 }
+
 
 .font-serif {
   font-family: 'Cormorant Garamond', Georgia, serif;
