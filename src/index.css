@@ -7,19 +7,38 @@
 }
 
 body {
-  background-color: #EFE7D9;
+  background-color: #EFE6D5;
   color: #2C2825;
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
   background-image:
-    /* Свет софита сверху */
-    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 253, 248, 0.9) 0%, transparent 65%),
-    /* Мягкие терракотовый и синий отсветы по краям */
-    radial-gradient(circle at 12% 25%, rgba(140, 59, 43, 0.10) 0%, transparent 45%),
-    radial-gradient(circle at 88% 30%, rgba(43, 84, 126, 0.09) 0%, transparent 45%),
-    /* Тончайшее переплетение нитей льняного холста (4x4 px) */
-    repeating-linear-gradient(0deg, rgba(140, 115, 85, 0.03) 0px, rgba(140, 115, 85, 0.03) 1px, transparent 1px, transparent 4px),
-    repeating-linear-gradient(90deg, rgba(140, 115, 85, 0.03) 0px, rgba(140, 115, 85, 0.03) 1px, transparent 1px, transparent 4px);
+    /* Восходящие золотые лучи ар-деко (эффект голливудских прожекторов) */
+    repeating-conic-gradient(from -18deg at 50% 115%,
+      rgba(196, 148, 76, 0.065) 0deg 3deg,
+      transparent 3deg 9deg),
+    /* Тёплый луч софита в центре экрана */
+    radial-gradient(ellipse 68% 50% at 50% 18%, rgba(255, 253, 246, 0.96) 0%, transparent 72%),
+    /* Архитектурная двойная золотая рамка по полям экрана (Art Deco) */
+    linear-gradient(90deg,
+      transparent 0%,
+      transparent 3.5%,
+      rgba(184, 134, 59, 0.28) 3.5%,
+      rgba(184, 134, 59, 0.28) calc(3.5% + 1px),
+      transparent calc(3.5% + 1px),
+      transparent calc(3.5% + 6px),
+      rgba(184, 134, 59, 0.14) calc(3.5% + 6px),
+      rgba(184, 134, 59, 0.14) calc(3.5% + 7px),
+      transparent calc(3.5% + 7px),
+      transparent calc(96.5% - 7px),
+      rgba(184, 134, 59, 0.14) calc(96.5% - 7px),
+      rgba(184, 134, 59, 0.14) calc(96.5% - 6px),
+      transparent calc(96.5% - 6px),
+      transparent calc(96.5% - 1px),
+      rgba(184, 134, 59, 0.28) calc(96.5% - 1px),
+      rgba(184, 134, 59, 0.28) 96.5%,
+      transparent 96.5%),
+    /* Тёплый бархатный оттенок шампанского и античного золота по краям */
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(198, 174, 138, 0.45) 100%);
   background-attachment: fixed;
 }
 
