@@ -13,13 +13,13 @@ export default function KhadzhiSection({
   isAdmin,
   Icons
 }) {
-const [subTab, setSubTab] = useState(() => {
-  return localStorage.getItem('heritage_khadzhi_subtab') || 'bio';
-});
+  const [subTab, setSubTab] = useState(() => {
+    return localStorage.getItem('heritage_khadzhi_subtab') || 'bio';
+  });
 
-useEffect(() => {
-  localStorage.setItem('heritage_khadzhi_subtab', subTab);
-}, [subTab]);
+  useEffect(() => {
+    localStorage.setItem('heritage_khadzhi_subtab', subTab);
+  }, [subTab]);
 
   const [readingBook, setReadingBook] = useState(null);
   const [selectedInfoItem, setSelectedInfoItem] = useState(null);
@@ -59,16 +59,18 @@ useEffect(() => {
             }}
             className="shrink-0"
           >
-<img
-  src="/images/portraits/khadzhi.jpg?v=3"
-  onError={(e) => {
-    if (!e.currentTarget.dataset.triedPng) {
-      e.currentTarget.dataset.triedPng = 'true';
-      e.currentTarget.src = '/images/portraits/khadzhi.png?v=3';
-    }
-  }}
-  alt={t.khadzhiName}
-/>
+            <img
+              src="/images/portraits/khadzhi.jpg?v=3"
+              onError={(e) => {
+                if (!e.currentTarget.dataset.triedPng) {
+                  e.currentTarget.dataset.triedPng = 'true';
+                  e.currentTarget.src = '/images/portraits/khadzhi.png?v=3';
+                }
+              }}
+              alt={t.khadzhiName}
+              className="w-full h-full object-cover rounded-[11px]"
+            />
+
 
           </div>
           <div>
@@ -86,11 +88,10 @@ useEffect(() => {
             <button
               key={tab.id}
               onClick={() => setSubTab(tab.id)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition ${
-                subTab === tab.id
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition ${subTab === tab.id
                   ? 'bg-[#2B547E] text-white shadow-sm'
                   : 'bg-[#FAF8F5] border border-[#E6DFD5] text-[#5C544D] hover:bg-[#EBF0F5]'
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -163,17 +164,15 @@ useEffect(() => {
             <div className="inline-flex rounded-full bg-white p-1 border border-[#E6DFD5]">
               <button
                 onClick={() => setPoemLang('ru')}
-                className={`px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition ${
-                  poemLang === 'ru' ? 'bg-[#2B547E] text-white' : 'text-[#5C544D]'
-                }`}
+                className={`px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition ${poemLang === 'ru' ? 'bg-[#2B547E] text-white' : 'text-[#5C544D]'
+                  }`}
               >
                 На русском
               </button>
               <button
                 onClick={() => setPoemLang('os')}
-                className={`px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition ${
-                  poemLang === 'os' ? 'bg-[#2B547E] text-white' : 'text-[#5C544D]'
-                }`}
+                className={`px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition ${poemLang === 'os' ? 'bg-[#2B547E] text-white' : 'text-[#5C544D]'
+                  }`}
               >
                 Иронау
               </button>

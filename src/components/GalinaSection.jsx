@@ -80,7 +80,9 @@ export default function GalinaSection({
                 }
               }}
               alt={t.galinaName}
+              className="w-full h-full object-cover rounded-[11px]"
             />
+
 
           </div>
           <div>
@@ -102,8 +104,8 @@ export default function GalinaSection({
               key={tab.id}
               onClick={() => setSubTab(tab.id)}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition ${subTab === tab.id
-                  ? 'bg-[#8C3B2B] text-white shadow-sm'
-                  : 'bg-[#FAF8F5] border border-[#E6DFD5] text-[#5C544D] hover:bg-[#F5EBE8]'
+                ? 'bg-[#8C3B2B] text-white shadow-sm'
+                : 'bg-[#FAF8F5] border border-[#E6DFD5] text-[#5C544D] hover:bg-[#F5EBE8]'
                 }`}
             >
               {tab.label}
@@ -149,8 +151,8 @@ export default function GalinaSection({
                   key={cat.key}
                   onClick={() => setArtFilter(cat.key)}
                   className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition ${artFilter === cat.key
-                      ? 'bg-[#8C3B2B] text-white'
-                      : 'bg-white border border-[#E6DFD5] text-[#5C544D] hover:bg-[#EFECE6]'
+                    ? 'bg-[#8C3B2B] text-white'
+                    : 'bg-white border border-[#E6DFD5] text-[#5C544D] hover:bg-[#EFECE6]'
                     }`}
                 >
                   {cat.label}
